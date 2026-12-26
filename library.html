@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三個遊戲引擎的官方教學清單（非官方整理）</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#14161b,#f1f3f6);--dim:light-dark(#555c68,#a7afbc);--line:light-dark(#d9dde4,#343a45);--field:light-dark(#f3f5f8,#1b1f27);--pick:light-dark(#14161b,#f1f3f6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+header,#list,footer{max-width:1240px;margin:auto;padding:28px max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+p{margin:0;max-width:62ch;color:var(--dim)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols section{padding:20px max(12px,1.6vw) 28px;color:#fff}
+.godot{background:#2f6f9f}.unity{background:#1f7a4d}.unreal{background:#b4540e}
+.cols h2{margin:0 0 12px;font-size:26px;line-height:1.1}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li a,li div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;color:inherit;text-decoration:none}
+li img,.wait{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:4px;margin-bottom:4px}
+.wait{display:grid;place-items:center;background:#0003}
+li b{font-size:19px}li small{grid-column:2;font-size:14px;opacity:.9}
+li a:hover span,li a:focus-visible span{text-decoration:underline}
+:focus-visible{outline:3px solid #ffb700;outline-offset:2px}
+#list h2,footer h2{font-size:30px;line-height:1.15;margin:0 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.bar input{flex:1 1 260px;font:inherit;color:inherit;background:var(--field);border:2px solid var(--line);border-radius:6px;padding:9px 14px;min-height:46px}
+button,select{font:inherit;color:inherit;background:var(--field);border:2px solid var(--line);border-radius:6px;padding:8px 14px;min-height:46px;cursor:pointer}
+button[aria-pressed=true]{background:var(--pick);color:var(--bg);border-color:var(--pick)}
+#n{font-size:15px;color:var(--dim);margin:10px 0}
+article{border-top:1px solid var(--line);padding:14px 0}
+article h3{margin:0;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+article h3 a{color:inherit}
+article small{color:var(--dim);font-size:14px;overflow-wrap:anywhere}
+article ul{margin:6px 0 0;padding-inline-start:20px;max-width:78ch}
+.more{display:flex;gap:8px;align-items:center;margin-top:12px}
+footer{border-top:1px solid var(--line)}
+footer ul{margin:10px 0 0;padding-inline-start:20px;max-width:78ch;display:grid;gap:6px}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<meta name="description" content="Godot、Unity、Unreal 官方教學清單，可以搜尋，附中文重點與原文連結。">
+<link rel="stylesheet" href="theme.css">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:var(--tfw-bg);--ink:var(--tfw-ink);--dim:var(--tfw-ink2);--line:var(--tfw-line2);--field:var(--tfw-surface);--pick:var(--tfw-accent)}
+h1,h2{font-family:var(--tfw-display);font-weight:800;letter-spacing:.04em}
+.cols{border-block:1px solid var(--tfw-line2)}
+.cols section{background:var(--tfw-surface);color:var(--tfw-ink)}
+.cols section+section{border-left:1px solid var(--tfw-line2)}
+.cols h2{color:var(--tfw-accent)}
+button[aria-pressed=true]{color:var(--tfw-on-accent)}button[aria-pressed=true]::before{content:"▶ "}
+button,select,li img,.wait,.bar input{border-radius:0!important;border-width:1px!important}
+:focus-visible{outline-color:var(--tfw-accent)}
+@media(max-width:640px){.cols section+section{border-left:0;border-top:1px solid var(--tfw-line2)}}
+</style>
+</head>
+<body>
+<nav style="max-width:1200px;margin:auto;padding:14px max(16px,3vw) 0"><a href="./">← 回學習指引</a></nav>
+<header>
+<h1>三個遊戲引擎，從零學到會做</h1>
+<p>三個引擎都做同一個小遊戲：控制一顆球，撿完場上的方塊。照基礎、入門、進階、中階、進階第二集的順序看，大多接著上一集做；新功能是最新版本才有的。旁白是用本人聲音樣本由 AI 合成的。</p>
+</header>
+<div class="cols"><section class="godot"><h2>Godot 4.8</h2><ol><li><a href="godot-1/"><img src="godot-1.jpg" alt="" width="720" height="405"><b>基礎</b><span>用節點搭出第一個 3D 畫面</span><small>7 分 22 秒</small></a></li><li><a href="godot-2/"><img src="godot-2.jpg" alt="" width="720" height="405"><b>入門</b><span>寫程式讓球滾、撿方塊、算分數</span><small>7 分 16 秒</small></a></li><li><a href="godot-8/"><img src="godot-8.jpg" alt="" width="720" height="405"><b>入門第二集</b><span>場地放大，鏡頭平順地跟著球走</span><small>3 分 57 秒</small></a></li><li><a href="godot-3/"><img src="godot-3.jpg" alt="" width="720" height="405"><b>進階</b><span>整理專案、找出錯誤、匯出遊戲</span><small>6 分 11 秒</small></a></li><li><a href="godot-11/"><img src="godot-11.jpg" alt="" width="720" height="405"><b>入門第三集</b><span>加上介面：分數、過關畫面、暫停選單</span><small>4 分 22 秒</small></a></li><li><a href="godot-9/"><img src="godot-9.jpg" alt="" width="720" height="405"><b>進階第四集</b><span>用 Git 存版本，改壞了退回來</span><small>3 分 44 秒</small></a></li><li><a href="godot-10/"><img src="godot-10.jpg" alt="" width="720" height="405"><b>進階第五集</b><span>請 AI 幫忙寫程式，自己驗收</span><small>3 分 56 秒</small></a></li><li><a href="godot-7/"><img src="godot-7.jpg" alt="" width="720" height="405"><b>進階第三集</b><span>用資料檔決定方塊分數，改規則不用改程式</span><small>4 分 56 秒</small></a></li><li><a href="godot-5/"><img src="godot-5.jpg" alt="" width="720" height="405"><b>中階</b><span>會追人的敵人、聲音、粒子、動畫</span><small>6 分 35 秒</small></a></li><li><a href="godot-6/"><img src="godot-6.jpg" alt="" width="720" height="405"><b>進階第二集</b><span>存檔、敵人狀態、找出為什麼卡、做材質</span><small>5 分 51 秒</small></a></li><li><a href="godot-4/"><img src="godot-4.jpg" alt="" width="720" height="405"><b>新功能</b><span>4.8 版：拖尾、按鈕音效、文字縮放、一次改名</span><small>4 分 07 秒</small></a></li></ol></section><section class="unity"><h2>Unity 6.7</h2><ol><li><a href="unity-1/"><img src="unity-1.jpg" alt="" width="720" height="405"><b>基礎</b><span>用物件和元件搭出場景</span><small>5 分 42 秒</small></a></li><li><a href="unity-2/"><img src="unity-2.jpg" alt="" width="720" height="405"><b>入門</b><span>寫 C# 讓球滾、撿方塊、算分數</span><small>5 分 17 秒</small></a></li><li><a href="unity-8/"><img src="unity-8.jpg" alt="" width="720" height="405"><b>入門第二集</b><span>場地放大，鏡頭平順地跟著球走</span><small>3 分 59 秒</small></a></li><li><a href="unity-3/"><img src="unity-3.jpg" alt="" width="720" height="405"><b>進階</b><span>整理專案、找出錯誤、輸出遊戲</span><small>5 分 31 秒</small></a></li><li><a href="unity-11/"><img src="unity-11.jpg" alt="" width="720" height="405"><b>入門第三集</b><span>加上介面：分數、過關畫面、暫停選單</span><small>3 分 48 秒</small></a></li><li><a href="unity-9/"><img src="unity-9.jpg" alt="" width="720" height="405"><b>進階第四集</b><span>用 Git 存版本，改壞了退回來</span><small>4 分 06 秒</small></a></li><li><a href="unity-10/"><img src="unity-10.jpg" alt="" width="720" height="405"><b>進階第五集</b><span>請 AI 幫忙寫程式，自己驗收</span><small>4 分 10 秒</small></a></li><li><a href="unity-7/"><img src="unity-7.jpg" alt="" width="720" height="405"><b>進階第三集</b><span>用資料檔決定方塊分數，改規則不用改程式</span><small>4 分 50 秒</small></a></li><li><a href="unity-5/"><img src="unity-5.jpg" alt="" width="720" height="405"><b>中階</b><span>會追人的敵人、聲音、粒子、動畫</span><small>5 分 26 秒</small></a></li><li><a href="unity-6/"><img src="unity-6.jpg" alt="" width="720" height="405"><b>進階第二集</b><span>存檔、敵人狀態、找出為什麼卡、做材質</span><small>6 分 11 秒</small></a></li><li><a href="unity-4/"><img src="unity-4.jpg" alt="" width="720" height="405"><b>新功能</b><span>6.7 版的新功能</span><small>3 分 32 秒</small></a></li></ol></section><section class="unreal"><h2>Unreal 5.9</h2><ol><li><a href="unreal-1/"><img src="unreal-1.jpg" alt="" width="720" height="405"><b>基礎</b><span>用 Actor 和元件搭出關卡</span><small>5 分 32 秒</small></a></li><li><a href="unreal-2/"><img src="unreal-2.jpg" alt="" width="720" height="405"><b>入門</b><span>用藍圖讓球滾、撿方塊、算分數</span><small>5 分 37 秒</small></a></li><li><a href="unreal-8/"><img src="unreal-8.jpg" alt="" width="720" height="405"><b>入門第二集</b><span>場地放大，鏡頭平順地跟著球走</span><small>4 分 08 秒</small></a></li><li><a href="unreal-3/"><img src="unreal-3.jpg" alt="" width="720" height="405"><b>進階</b><span>整理專案、找出錯誤、打包遊戲</span><small>5 分 20 秒</small></a></li><li><a href="unreal-11/"><img src="unreal-11.jpg" alt="" width="720" height="405"><b>入門第三集</b><span>加上介面：分數、過關畫面、暫停選單</span><small>4 分 12 秒</small></a></li><li><a href="unreal-9/"><img src="unreal-9.jpg" alt="" width="720" height="405"><b>進階第四集</b><span>用 Git 存版本，改壞了退回來</span><small>4 分 00 秒</small></a></li><li><a href="unreal-10/"><img src="unreal-10.jpg" alt="" width="720" height="405"><b>進階第五集</b><span>請 AI 幫忙寫程式，自己驗收</span><small>4 分 07 秒</small></a></li><li><a href="unreal-7/"><img src="unreal-7.jpg" alt="" width="720" height="405"><b>進階第三集</b><span>用資料表決定方塊分數，改規則不用改藍圖</span><small>4 分 10 秒</small></a></li><li><a href="unreal-5/"><img src="unreal-5.jpg" alt="" width="720" height="405"><b>中階</b><span>會追人的敵人、聲音、粒子、動畫</span><small>4 分 50 秒</small></a></li><li><a href="unreal-6/"><img src="unreal-6.jpg" alt="" width="720" height="405"><b>進階第二集</b><span>存檔、敵人狀態、找出為什麼卡、做材質</span><small>6 分 00 秒</small></a></li><li><a href="unreal-4/"><img src="unreal-4.jpg" alt="" width="720" height="405"><b>新功能</b><span>5.9 版的新功能</span><small>4 分 17 秒</small></a></li></ol></section></div>
+<div id="list">
+<h2>官方教學清單</h2>
+<p>共 6,778 篇官方文字教學，6,768 篇讀過並寫了中文重點。官方影片 7,393 支，其中 152 支讀過逐字稿並寫了中文重點。</p>
+<div class="bar" id="eng"></div>
+<div class="bar"><input id="q" type="search" placeholder="搜尋標題或重點，例如：碰撞、材質、存檔" aria-label="搜尋"><select id="kind" aria-label="種類"></select><select id="lv" aria-label="程度"></select></div>
+<div id="n" role="status">清單載入中</div>
+<div id="out"></div>
+<div class="more"><button id="prev">上一頁</button><button id="next">下一頁</button><span id="pg"></span></div>
+</div>
+<footer>
+<h2>哪些沒有讀到</h2>
+<ul>
+<li>官方影片目前讀了 152 支的逐字稿，有些是 YouTube 的字幕，有些是電腦聽聲音寫下來的，專有名詞可能聽錯。後來 YouTube 要求登入證明，就停了，沒有繞過。其他影片只列標題和連結。</li>
+<li>Unreal 社群學習區有 113,131 篇，多半是網友投稿，只列標題和連結。標題是從網址還原的。</li>
+<li>Unity 有 488 個教學頁讀不到，不是停用，就是網頁不存在。清單裡選「讀不到的頁面」可以看。</li>
+<li>有些頁面特別長，只讀了一部分：Unreal 的 Render Dependency Graph、Temporal Super Resolution、5.5 與 5.9 版本說明、主控台指令與變數、Enhanced Input 的 Modifiers、Mover 的兩篇，以及 Godot 的幾篇大型參考頁。</li>
+<li>中文重點是 AI 讀完原文寫的。要照著做之前，請點標題對照原文。</li>
+</ul>
+</footer>
+<script>
+{
+const N={"godot": {"text": 455, "read": 449, "video": 281, "subs": 8}, "unity": {"text": 3551, "read": 3551, "video": 3443, "subs": 135, "dead": 488}, "unreal": {"text": 2772, "read": 2768, "video": 3669, "subs": 9, "community": 113131}},$=i=>document.getElementById(i),PER=30,E={godot:'Godot',unity:'Unity',unreal:'Unreal'},cache={};
+const K={text:'文字教學',video:'官方頻道影片',community:'社群學習區（網友投稿）',dead:'讀不到的頁面'};
+const CAT={tutorials:'教學','knowledge-base':'知識文章','talks-and-demos':'演講與示範',courses:'課程',livestreams:'直播',paths:'學習路徑'};
+let s={e:'godot',k:'text',p:0};
+const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.append(...c);return n};
+const link=(t,u)=>{const a=el('a',t);if(/^https?:/.test(u))a.href=u;return a};
+async function get(f){
+  if(cache[f])return cache[f];
+  const r=await fetch(f);if(!r.ok)throw Error(r.status);
+  const rd=r.body.getReader(),b=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;$('n').textContent='載入中，已收到 '+(n/1048576).toFixed(1)+' MB'}
+  return cache[f]=JSON.parse(await new Blob(b).text());
+}
+function item(r){
+  const a=el('article');
+  if(s.k=='text'){a.append(el('h3',null,[link(r[0]||r[1],r[6])]),el('small',[r[1],r[2],r[3],r[4]?'':'只有目錄或圖片'].filter(Boolean).join('　')));pts(a,r[5])}
+  else if(s.k=='video'){a.append(el('h3',null,[link(r[0],r[4])]),el('small',(r[1]?r[1]+' 分鐘　':'')+(r[2]?'已讀逐字稿':'只列標題')));pts(a,r[3])}
+  else if(s.k=='community'){const p=r.split('/');a.append(el('h3',null,[link(p[2].replaceAll('-',' '),'https://dev.epicgames.com/community/learning/'+r)]),el('small',CAT[p[0]]||p[0]))}
+  else a.append(el('h3',null,[link(r[0].split('/').filter(Boolean).pop(),r[0])]),el('small',r[1]));
+  return a}
+function pts(a,t){if(t)a.append(el('ul',null,t.split('；').map(x=>el('li',x))))}
+let turn=0;
+async function draw(){
+  const me=++turn;$('out').replaceChildren();
+  let d;try{d=await get(s.e+'-'+s.k+'.json')}catch(x){if(me==turn)$('n').textContent='清單讀不到，請重新整理頁面。';return}
+  if(me!=turn)return;
+  const w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),lv=$('lv').value;
+  const h=d.filter(r=>(s.k!='text'||!lv||r[2]==lv)&&w.every(x=>(typeof r=='string'?[r.replaceAll('-',' ')]:r).some(c=>typeof c=='string'&&c.toLowerCase().includes(x))));
+  const last=Math.max(0,Math.ceil(h.length/PER)-1);s.p=Math.min(s.p,last);
+  $('n').textContent=h.length?`${E[s.e]}　${K[s.k]}　找到 ${h.length.toLocaleString()} 筆`:'沒有找到，換一個字試試看。';
+  $('out').replaceChildren(...h.slice(s.p*PER,s.p*PER+PER).map(item));
+  $('pg').textContent=`第 ${s.p+1} 頁，共 ${last+1} 頁`;$('prev').disabled=!s.p;$('next').disabled=s.p>=last}
+function setup(){
+  $('eng').replaceChildren(...Object.entries(E).map(([k,v])=>{const b=el('button',`${v}　${N[k].text.toLocaleString()} 篇`);b.id='e-'+k;b.setAttribute('aria-pressed',k==s.e);b.onclick=()=>{s={e:k,k:'text',p:0};setup();draw()};return b}));
+  const ks=['text','video',...(s.e=='unreal'?['community']:[]),...(s.e=='unity'?['dead']:[])];
+  $('kind').replaceChildren(...ks.map(k=>{const o=el('option',K[k]);o.value=k;return o}));$('kind').value=s.k;$('lv').hidden=s.k!='text'}
+$('lv').append(...['','基礎','入門','進階','參考'].map(x=>{const o=el('option',x||'全部程度');o.value=x;return o}));
+$('kind').onchange=e=>{s.k=e.target.value;s.p=0;$('lv').hidden=s.k!='text';draw()};$('lv').onchange=()=>{s.p=0;draw()};
+let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>{s.p=0;draw()},200)};
+$('prev').onclick=()=>{s.p--;draw();$('n').scrollIntoView()};$('next').onclick=()=>{s.p++;draw();$('n').scrollIntoView()};
+setup();draw();
+}
+</script>
+</body>
+</html>
