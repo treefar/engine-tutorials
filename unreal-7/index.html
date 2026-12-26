@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 </main>
 <script>
 {
-const C=[[0, "開場"], [31.2, "決定有哪些欄位"], [59.3, "填表格"], [97.1, "讓方塊自己查表"], [134.9, "把名字發給方塊"], [179.5, "邊玩邊調"], [210.4, "收尾"]];
+const C=[[0, "開場"], [31.2, "決定有哪些欄位"], [59.3, "填表格"], [97.1, "讓方塊自己查表"], [134.9, "把名字發給方塊"], [197.5, "邊玩邊調"], [228.4, "收尾"]];
 const v=document.getElementById('v'),box=document.getElementById('ch');
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 box.innerHTML=C.map(([t,n],i)=>`<button id="c${i}" data-t="${t}"><b>${f(t)}</b>${n}</button>`).join('');

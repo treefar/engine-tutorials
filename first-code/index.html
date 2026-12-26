@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讀懂第一段程式</title>
+<meta name="description" content="用撿方塊這條規則，一行一行讀懂 GDScript、C# 和 Unreal 藍圖。">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1c212a;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--hi:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px max(16px,3vw) 72px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.2;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:56px 0 14px}
+h3{font-size:20px;margin:30px 0 6px}
+p{margin:0 0 12px;max-width:42em;text-wrap:pretty}
+.dim,small{color:var(--dim)}
+a{color:var(--hi)}
+b.k{font-weight:700;color:var(--hi)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+nav a,button{font:inherit;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
+nav a:hover,button:hover{border-color:var(--hi)}
+ol.do{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.do>li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+ol.do>li::before{content:counter(n);color:var(--hi);font-weight:700;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+ol.do p{margin:0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:start;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--dim);font-weight:400}
+code,pre{font-family:Consolas,"Cascadia Mono",monospace}
+code{background:var(--panel);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;font-size:15px;line-height:1.6;tab-size:4;white-space:pre-wrap}
+.read{display:grid;margin:10px 0 6px;border-top:1px solid var(--line)}
+.read>div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:6px 28px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.read code{background:none;padding:0;white-space:pre-wrap;color:#cfe3ff;tab-size:4}
+.read b{color:var(--hi)}
+figure{margin:14px 0;overflow-x:auto}
+figure img{display:block;width:100%;min-width:760px;height:auto;border-radius:6px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;min-height:32px;font-weight:700}
+details p{margin:10px 0 0}
+.check{list-style:none;margin:0;padding:0}
+.check label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--hi)}
+.check input:checked+span{color:var(--dim)}
+.copy{position:relative}.copy button{position:absolute;top:10px;right:10px}
+.copy pre{padding-top:68px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:700px){.read>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-p="first-code">
+<main>
+<p><a href="../">← 回學習指引</a></p>
+<h1>讀懂第一段程式</h1>
+<p>不用會寫，先會讀就好。我們拿「入門」那一課的規則來讀：<b>球碰到方塊，加一分，方塊消失。</b></p>
+<nav aria-label="章節"><a href="#four">四個問題</a><a href="#coin">撿方塊</a><a href="#score">算分數</a><a href="#sign">常見符號</a><a href="#try">換你猜</a></nav>
+<section id="four"><h2>讀程式，先問四個問題</h2><div class="tw"><table><thead><tr><th scope="col">問題</th><th scope="col">撿方塊的答案</th></tr></thead><tbody><tr><td>什麼時候執行？</td><td>有東西碰到方塊的時候</td></tr><tr><td>先檢查什麼？</td><td>碰到的是不是玩家</td></tr><tr><td>做什麼事？</td><td>加一分</td></tr><tr><td>最後呢？</td><td>把方塊刪掉</td></tr></tbody></table></div><p>三個引擎寫法不同，答案都一樣。看你學的那一個就好，三個一起看，會更清楚。</p></section><section id="coin"><h2>撿方塊</h2><h3 id="godot">Godot：coin.gd</h3><div class="read"><div><code>extends MeshInstance3D</code><span>這支腳本是給 MeshInstance3D 用的，就是看得到的方塊。</span></div><div><code>func _on_area_3d_body_entered(body: Node3D) -&gt; void:</code><span><b>什麼時候？</b>有東西進到方塊的範圍。<code>func</code> 是函式，一段取了名字的程式。<code>body</code> 是碰到它的那個東西。</span></div><div><code>	if body is CharacterBody3D:</code><span><b>檢查什麼？</b>如果碰到的是 CharacterBody3D。只有玩家的球是這一種。</span></div><div><code>		get_parent().add_score()</code><span><b>做什麼？</b>找到上一層的 Main，叫它執行 <code>add_score</code>，加一分。</span></div><div><code>		queue_free()</code><span><b>最後？</b>把自己刪掉。</span></div></div><p>左邊的空格叫縮排。縮在 <code>if</code> 裡面的兩行，只有碰到玩家才會執行。</p><h3 id="unity">Unity：Coin.cs</h3><div class="read"><div><code>using UnityEngine;</code><span>先說好，要用 Unity 準備好的功能。每支腳本幾乎都有這行。</span></div><div><code>public class Coin : MonoBehaviour</code><span>這支腳本叫 Coin。冒號後面的 MonoBehaviour，意思是可以掛在物件上。</span></div><div><code>    void OnTriggerEnter(Collider other)</code><span><b>什麼時候？</b>有東西進到方塊的範圍。<code>other</code> 是碰到它的那個東西。</span></div><div><code>        if (other.CompareTag(&quot;Player&quot;))</code><span><b>檢查什麼？</b>如果它的標籤是 Player。標籤要自己在 Unity 裡設定。</span></div><div><code>            FindAnyObjectByType&lt;Game&gt;().AddScore();</code><span><b>做什麼？</b>找到場景裡的 Game，叫它執行 <code>AddScore</code>，加一分。</span></div><div><code>            Destroy(gameObject);</code><span><b>最後？</b>把自己刪掉。</span></div></div><p>C# 用大括號 <code>{ }</code> 包住同一組程式。每個動作的最後，要有分號 <code>;</code>。</p><h3 id="unreal">Unreal：BP_Coin</h3><figure><img src="coin-graph.jpg" width="1300" height="230" alt="藍圖由左到右：Event ActorBeginOverlap、Cast To BP_Ball、Cast To BP_Game、Add Score、Destroy Actor，用白線接起來；Get Game Mode 接到 Cast To BP_Game"></figure><div class="read"><div><code>Event ActorBeginOverlap</code><span><b>什麼時候？</b>有東西和方塊重疊。紅色的節點都是開頭。<code>Other Actor</code> 是碰到它的那個東西。</span></div><div><code>Cast To BP_Ball</code><span><b>檢查什麼？</b>碰到的是不是 BP_Ball。是的話，才會沿著白線往右走。</span></div><div><code>Get Game Mode → Cast To BP_Game</code><span>先找到管規則的 BP_Game。分數放在那裡。</span></div><div><code>Add Score</code><span><b>做什麼？</b>叫 BP_Game 加一分。</span></div><div><code>Destroy Actor</code><span><b>最後？</b>把自己刪掉。<code>self</code> 就是自己。</span></div></div><p>白線是順序，從左到右。藍線是資料，告訴下一個節點「是哪一個東西」。</p></section><section id="score"><h2>算分數</h2><p>加分的規則放在另一支程式。這裡多了一種東西，叫變數。變數就是有名字的盒子，用來記住數字。</p><h3>Godot：main.gd</h3><div class="read"><div><code>var score = 0</code><span>做一個叫 score 的盒子，先放 0。</span></div><div><code>func add_score():</code><span>有人叫 add_score，就執行下面這些。</span></div><div><code>	score += 1</code><span>把 score 加 1，再放回去。</span></div><div><code>	print(&quot;分數：&quot;, score)</code><span>把分數印到 Output 面板，方便檢查。</span></div><div><code>	if score == 5:</code><span>如果分數剛好等於 5。</span></div><div><code>		print(&quot;過關！&quot;)</code><span>就印出過關。</span></div></div><h3>Unity：Game.cs</h3><div class="read"><div><code>int score = 0;</code><span>做一個叫 score 的盒子，先放 0。<code>int</code> 是整數，不能有小數。</span></div><div><code>public void AddScore()</code><span>有人叫 AddScore，就執行下面這些。<code>public</code> 的意思是，別的腳本也可以叫它。</span></div><div><code>score = score + 1;</code><span>把 score 加 1，再放回去。</span></div><div><code>Debug.Log(&quot;分數：&quot; + score);</code><span>把分數印到 Console 面板。</span></div><div><code>if (score == 5)</code><span>如果分數剛好等於 5。</span></div><div><code>Debug.Log(&quot;過關！&quot;);</code><span>就印出過關。</span></div></div><h3>Unreal：BP_Game</h3><p>一樣有變數 Score 和函式 AddScore。先加 1，再用 Set 存回去，用 Print String 印出來，最後用 Branch 判斷是不是等於 5。Branch 就是藍圖的「如果」。接線圖在<a href="../unreal-2-read/">入門圖文版</a>的「算分數」。</p></section><section id="sign"><h2>常見符號</h2><div class="tw"><table><thead><tr><th scope="col">看到</th><th scope="col">意思</th><th scope="col">例子</th></tr></thead><tbody><tr><td><code>=</code></td><td>把右邊放進左邊的盒子</td><td><code>speed = 6</code>，速度設成 6</td></tr><tr><td><code>==</code></td><td>問兩邊一不一樣</td><td><code>score == 5</code>，分數是 5 嗎</td></tr><tr><td><code>+=</code></td><td>加上去，再放回來</td><td><code>score += 1</code>，分數加 1</td></tr><tr><td><code>.</code></td><td>「的」</td><td><code>input.x</code>，input 的 x</td></tr><tr><td><code>( )</code></td><td>叫函式做事，裡面放要給它的東西</td><td><code>Destroy(gameObject)</code></td></tr><tr><td><code>#</code> 或 <code>//</code></td><td>寫給人看的筆記，電腦不會執行</td><td>Godot 用 <code>#</code>，C# 用 <code>//</code></td></tr></tbody></table></div></section><section id="try"><h2>換你猜</h2><p>先自己想，再點開看答案。最好真的去改改看，改壞了按 Ctrl + Z 就能退回來。</p><details><summary>想讓每個方塊加 2 分，要改哪一行？</summary><p>改算分數的那一行。Godot 改成 <code>score += 2</code>，Unity 改成 <code>score = score + 2;</code>。Unreal 是把加法節點的 1 改成 2。撿方塊那支程式不用動。</p></details><details><summary>改成加 2 分以後，五個都撿完，卻沒有過關。為什麼？</summary><p>分數會變成 2、4、6、8、10，永遠不會「剛好等於 5」。把 <code>== 5</code> 改成 <code>&gt;= 10</code> 就好。<code>&gt;=</code> 是大於或等於。Unreal 是把 Branch 前面的 == 節點換成 &gt;=。</p></details><details><summary>如果把「檢查是不是玩家」拿掉，會怎樣？</summary><p>別的東西碰到，也會加分。我們真的在 Godot 試過：一按執行，還沒動就過關了。因為方塊碰得到地板，地板碰到也算一次。</p></details><details><summary>想讓球跑快一點，要找哪個名字？</summary><p>Godot 和 Unity 找 <code>speed</code>，Unreal 找 <code>Power</code>。好的名字，會讓你一眼就找到。Unity 要在右邊的 Inspector 改，因為 Unity 會記得那裡填過的數字。</p></details><p>讀懂了，就回<a href="../#path">學習順序</a>，找你那個引擎的「寫規則」，自己做一次。</p></section>
+</main>
+<script>
+{
+const K='et-'+document.body.dataset.p;let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch{}
+document.querySelectorAll('.check input').forEach((c,i)=>{c.checked=!!d[i];c.onchange=()=>{d[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch{}}});
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const p=b.parentNode.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='複製好了'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl＋C'}setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>

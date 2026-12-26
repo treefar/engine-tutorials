@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 </main>
 <script>
 {
-const C=[[0, "開場"], [31.8, "做一張空白的資料卡"], [73.3, "填三張卡片"], [132.4, "讓方塊看卡片做事"], [156.5, "把卡片發給方塊"], [220.9, "不改程式，只改資料"], [260.0, "收尾"]];
+const C=[[0, "開場"], [31.8, "做一張空白的資料卡"], [73.3, "填三張卡片"], [132.4, "讓方塊看卡片做事"], [156.5, "把卡片發給方塊"], [224.9, "不改程式，只改資料"], [264.0, "收尾"]];
 const v=document.getElementById('v'),box=document.getElementById('ch');
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 box.innerHTML=C.map(([t,n],i)=>`<button id="c${i}" data-t="${t}"><b>${f(t)}</b>${n}</button>`).join('');

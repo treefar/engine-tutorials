@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交作業前，先這樣測</title>
+<meta name="description" content="學生交遊戲作業前的檢查清單：試玩、輸出、換地方打開、整理要交的檔案。">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1c212a;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--hi:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px max(16px,3vw) 72px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.2;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:56px 0 14px}
+h3{font-size:20px;margin:30px 0 6px}
+p{margin:0 0 12px;max-width:42em;text-wrap:pretty}
+.dim,small{color:var(--dim)}
+a{color:var(--hi)}
+b.k{font-weight:700;color:var(--hi)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+nav a,button{font:inherit;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
+nav a:hover,button:hover{border-color:var(--hi)}
+ol.do{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.do>li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+ol.do>li::before{content:counter(n);color:var(--hi);font-weight:700;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+ol.do p{margin:0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:start;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--dim);font-weight:400}
+code,pre{font-family:Consolas,"Cascadia Mono",monospace}
+code{background:var(--panel);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;font-size:15px;line-height:1.6;tab-size:4;white-space:pre-wrap}
+.read{display:grid;margin:10px 0 6px;border-top:1px solid var(--line)}
+.read>div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:6px 28px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.read code{background:none;padding:0;white-space:pre-wrap;color:#cfe3ff;tab-size:4}
+.read b{color:var(--hi)}
+figure{margin:14px 0;overflow-x:auto}
+figure img{display:block;width:100%;min-width:760px;height:auto;border-radius:6px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;min-height:32px;font-weight:700}
+details p{margin:10px 0 0}
+.check{list-style:none;margin:0;padding:0}
+.check label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--hi)}
+.check input:checked+span{color:var(--dim)}
+.copy{position:relative}.copy button{position:absolute;top:10px;right:10px}
+.copy pre{padding-top:68px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:700px){.read>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-p="hand-in">
+<main>
+<p><a href="../">← 回學習指引</a></p>
+<h1>交作業前，先這樣測</h1>
+<p>在自己電腦上能玩，不代表老師打得開。照順序做完這六步，再交出去。<b>不要等到最後一天才輸出。</b></p>
+<nav aria-label="章節"><a href="#list">六步檢查</a><a href="#build">輸出成遊戲</a><a href="#pack">要交哪些檔</a><a href="#note">交件說明</a><a href="#bug">常見狀況</a></nav>
+<section id="list"><h2>六步檢查</h2><p class="dim">勾選會記在這台電腦的瀏覽器裡。</p><ul class="check"><li><label><input type="checkbox"><span><b>先存一份。</b>把整個專案資料夾複製起來，或用 Git 存一次版本。等一下改壞了，還有這份。</span></label></li><li><label><input type="checkbox"><span><b>重開引擎，從頭玩到尾。</b>贏一次、輸一次、重新開始一次。遊戲沒有輸贏，就把每個功能都用一次。</span></label></li><li><label><input type="checkbox"><span><b>看有沒有紅字。</b>Godot 看 Output 和 Debugger，Unity 看 Console，Unreal 看試玩停止後跳出來的 Message Log。紅字要修掉，黃字先看懂它在說什麼。</span></label></li><li><label><input type="checkbox"><span><b>輸出成遊戲，關掉引擎再玩一次。</b>輸出後才會出現的問題很多，一定要自己打開試。</span></label></li><li><label><input type="checkbox"><span><b>換一個地方打開。</b>把要交的壓縮檔，解壓縮到另一個資料夾再玩。有別台電腦更好。這樣才知道有沒有漏檔案。</span></label></li><li><label><input type="checkbox"><span><b>找一個沒玩過的人，玩三分鐘。</b>你不要說話，只看他卡在哪裡。他一直找不到的東西，就是要改的地方。</span></label></li></ul></section><section id="build"><h2>輸出成遊戲</h2><p>輸出，就是把專案變成別人不用裝引擎也能玩的檔案。有的課叫匯出，有的叫打包，是同一件事。每個引擎的「整理和抓錯」那一課，都有一步一張圖。</p><div class="tw"><table><thead><tr><th scope="col">引擎</th><th scope="col">從哪裡輸出</th><th scope="col">會得到什麼</th></tr></thead><tbody><tr><td>Godot</td><td>第一次要先裝輸出用的檔案：Editor 選單 → Manage Export Templates。<br>再到 Project 選單 → Export，加上 Windows Desktop。<br><a href="../godot-3-read/">看圖</a></td><td>一個 .exe 和一個 .pck，兩個要放在一起。想變成一個檔，輸出前勾 Embed PCK。</td></tr><tr><td>Unity</td><td>File 選單 → Build Profiles，選 Windows，再按 Build。先確認自己的場景有在 Scene List 裡。<br><a href="../unity-3-read/">看圖</a></td><td>一整個資料夾，裡面有 .exe、UnityPlayer.dll 和「專案名_Data」。全部都要交，不能只交 .exe。</td></tr><tr><td>Unreal</td><td>工具列的 Platforms → Windows → Package Project。先把 Game Default Map 選成自己的關卡，再把 Binary Configuration 選成 Shipping，就是給別人玩的版本。<br><a href="../unreal-3-read/">看圖</a></td><td>一整個資料夾。全部都要交，不能只交 .exe。</td></tr></tbody></table></div></section><section id="pack"><h2>要交哪些檔</h2><p>老師沒有特別說的話，準備兩包：一包是<b>可以玩的遊戲</b>，一包是<b>專案</b>。先看老師的規定，規定寫什麼就交什麼。</p><div class="tw"><table><thead><tr><th scope="col">引擎</th><th scope="col">專案一定要有</th><th scope="col">可以不交，引擎會重新產生</th></tr></thead><tbody><tr><td>Godot</td><td><code>project.godot</code> 和旁邊所有的場景、腳本、素材</td><td><code>.godot</code></td></tr><tr><td>Unity</td><td><code>Assets</code>、<code>Packages</code>、<code>ProjectSettings</code></td><td><code>Library</code>、<code>Temp</code>、<code>Logs</code>、<code>UserSettings</code></td></tr><tr><td>Unreal</td><td><code>.uproject</code> 檔、<code>Content</code>、<code>Config</code>。有寫 C++ 的話，還要 <code>Source</code>；有自己加外掛，還要 <code>Plugins</code></td><td><code>Intermediate</code>、<code>Saved</code>、<code>DerivedDataCache</code></td></tr></tbody></table></div><ol class="do"><li><p>先關掉引擎，再<b>複製</b>整個專案資料夾。</p></li><li><p>在<b>複製出來的那份</b>，刪掉右邊那一欄的資料夾。不要動原本的專案。</p></li><li><p>用引擎打開這一份，確認還能玩。Godot 在專案管理員按 Import，選這個資料夾。Unity 在 Hub 的 Projects 按 Add，選這個資料夾。Unreal 連按兩下裡面的 .uproject 檔。第一次會等比較久，因為它在重新產生檔案。開完那些資料夾又會出現，再刪一次就好。</p></li><li><p>關掉引擎，按右鍵壓縮成 zip。檔名寫清楚，例如 <code>學號_姓名_CoinGame.zip</code>。</p></li><li><p>上傳以後，自己再下載一次，確認打得開。</p></li></ol></section><section id="note"><h2>交件說明</h2><p>放一個純文字檔在遊戲旁邊，取名叫 <code>README.txt</code>。複製下面這份，填一填就好。</p><div class="copy"><button type="button">複製</button><pre>遊戲名稱：
+學號、姓名：
+用哪個引擎、哪個版本：（例如 Godot 4.8）
+怎麼打開：（例如 解壓縮後，執行 CoinGame.exe）
+怎麼操作：（例如 方向鍵移動，Enter 重來）
+怎樣算過關：
+已經知道的問題：（例如 第二關有時候會卡住，重開就好）
+用了哪些別人的素材：（名稱、網址、授權）
+哪裡有用 AI：（用什麼工具、做了什麼）</pre></div><p style="margin-top:14px">已經知道的問題，先寫出來比較好。老師看得出你有測過。</p></section><section id="bug"><h2>常見狀況</h2><details><summary>在引擎裡正常，輸出後打開是別的畫面</summary><p>起始的場景沒設對。Godot 看 Project Settings 的 Main Scene，Unity 看 Scene List 的第一個，Unreal 看 Game Default Map。</p></details><details><summary>別人打開時，Windows 跳出警告</summary><p>自己輸出的小遊戲，Windows 不認識，所以可能會先擋一下。先在交件說明寫清楚，讓老師知道這是你做的。</p></details><details><summary>打開後說少了檔案，或馬上關掉</summary><p>多半是只交了 .exe，沒有交旁邊的檔案。把整個輸出資料夾一起壓縮，再交一次。</p></details><details><summary>介面跑到畫面外面，或字變得很小</summary><p>不同螢幕大小不一樣。交之前，把遊戲視窗拉大、拉小各看一次。做法在「做介面」那一課。</p></details><details><summary>檔案太大，傳不上去</summary><p>先確認「可以不交」的資料夾都刪了。還是太大，就問老師能不能放雲端硬碟給連結，並把權限改成有連結就能看。</p></details><details><summary>截止前一小時，遊戲突然壞掉</summary><p>拿出第一步存的那一份來交。少一個新功能，比打不開好很多。</p></details></section>
+</main>
+<script>
+{
+const K='et-'+document.body.dataset.p;let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch{}
+document.querySelectorAll('.check input').forEach((c,i)=>{c.checked=!!d[i];c.onchange=()=>{d[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch{}}});
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const p=b.parentNode.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='複製好了'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl＋C'}setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>

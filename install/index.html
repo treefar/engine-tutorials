@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安裝引擎，開好第一個專案</title>
+<meta name="description" content="Windows 11 安裝 Godot 4.8、Unity 6.7、Unreal 5.9 的步驟，以及怎麼建立第一個專案。">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1c212a;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--hi:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px max(16px,3vw) 72px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.2;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:56px 0 14px}
+h3{font-size:20px;margin:30px 0 6px}
+p{margin:0 0 12px;max-width:42em;text-wrap:pretty}
+.dim,small{color:var(--dim)}
+a{color:var(--hi)}
+b.k{font-weight:700;color:var(--hi)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+nav a,button{font:inherit;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
+nav a:hover,button:hover{border-color:var(--hi)}
+ol.do{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.do>li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+ol.do>li::before{content:counter(n);color:var(--hi);font-weight:700;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+ol.do p{margin:0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:start;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--dim);font-weight:400}
+code,pre{font-family:Consolas,"Cascadia Mono",monospace}
+code{background:var(--panel);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;font-size:15px;line-height:1.6;tab-size:4;white-space:pre-wrap}
+.read{display:grid;margin:10px 0 6px;border-top:1px solid var(--line)}
+.read>div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:6px 28px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.read code{background:none;padding:0;white-space:pre-wrap;color:#cfe3ff;tab-size:4}
+.read b{color:var(--hi)}
+figure{margin:14px 0;overflow-x:auto}
+figure img{display:block;width:100%;min-width:760px;height:auto;border-radius:6px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;min-height:32px;font-weight:700}
+details p{margin:10px 0 0}
+.check{list-style:none;margin:0;padding:0}
+.check label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--hi)}
+.check input:checked+span{color:var(--dim)}
+.copy{position:relative}.copy button{position:absolute;top:10px;right:10px}
+.copy pre{padding-top:68px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:700px){.read>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-p="install">
+<main>
+<p><a href="../">← 回學習指引</a></p>
+<h1>安裝引擎，開好第一個專案</h1>
+<p>只要裝一個。還沒決定的話，先看<a href="../">學習指引</a>的「我該選哪個」。這頁用 Windows 11 說明。</p>
+<nav aria-label="章節"><a href="#pc">先看電腦</a><a href="#where">專案放哪裡</a><a href="#godot">Godot</a><a href="#unity">Unity</a><a href="#unreal">Unreal</a><a href="#help">卡住了</a></nav>
+<section id="pc"><h2>先看電腦夠不夠</h2><p>按 Windows 鍵，打「系統資訊」，就能看到自己的記憶體。顯示記憶體在工作管理員的「效能」，點 GPU。硬碟剩多少，看檔案總管的「本機」。</p><div class="tw"><table><thead><tr><th scope="col">引擎</th><th scope="col">記憶體</th><th scope="col">顯示卡</th><th scope="col">硬碟</th></tr></thead><tbody><tr><td>Godot 4.8</td><td>最少 4 GB，建議 8 GB</td><td>內建顯示就可以，舊一點的電腦選 Compatibility</td><td>官方建議留 2 GB</td></tr><tr><td>Unity 6.7</td><td>官方建議 8 GB 以上</td><td>支援 DirectX 10 以上</td><td>安裝視窗會顯示要多少</td></tr><tr><td>Unreal 5.9</td><td>官方建議 32 GB</td><td>建議顯示記憶體 8 GB 以上</td><td>安裝視窗會顯示。我們錄影片的電腦，裝好約 34 GB</td></tr></tbody></table></div><p class="dim">數字來自官方文件：<a href="https://docs.godotengine.org/en/4.8/about/system_requirements.html">Godot</a>、<a href="https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements">Unity</a>、<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine">Unreal</a>。Unreal 那欄是建議，不是最低。低於建議不一定不能開，但會比較慢。</p></section><section id="where"><h2>專案放哪裡</h2><p>專案，就是一款遊戲的所有檔案，全部放在同一個資料夾。</p><ol class="do"><li><p>在 C 槽開一個資料夾，名字用英文，例如 <code>C:\Games</code>。以後的專案都放這裡。</p></li><li><p>不要放進 OneDrive、Google 雲端硬碟這種會自動同步的資料夾。Unity 官方直接寫<a href="https://docs.unity.com/en-us/engine/6000.7/manual/get-started/first-time-user/create-first-project">不支援這樣做</a>，專案可能會壞掉。另外兩個也照這樣做比較保險。</p></li><li><p>桌面和「文件」有可能就在 OneDrive 裡面。看檔案總管上方的路徑，有出現 OneDrive 就換地方。</p></li><li><p>專案名稱也用英文，不要有空格，例如 <code>CoinGame</code>。這不是官方規定，但可以少掉很多怪問題。</p></li></ol></section><section id="godot"><h2>Godot 4.8</h2><p>最快。不用帳號，也不用安裝。</p><ol class="do"><li><p>到<a href="https://godotengine.org/download/windows/">官網下載頁</a>，下載 4.8 的標準版。另一個寫 .NET 的，是給 C# 用的，我們用不到。</p></li><li><p>下載的是壓縮檔。在上面按右鍵，選「解壓縮全部」，放到 <code>C:\Games\Godot</code>。</p></li><li><p>打開資料夾，連按兩下 Godot 的執行檔。有兩個檔，開檔名沒有 console 的那個。沒有解壓縮就直接打開，會出問題。</p></li><li><p>出現的視窗叫 Project Manager，專案管理員。按左上角的 <b class="k">Create</b>。</p></li><li><p>Project Name 填 <code>CoinGame</code>，Project Path 選 <code>C:\Games</code>，勾選 Create Folder。</p></li><li><p>Renderer 是畫面的畫法，選 <b class="k">Forward+</b>。電腦比較舊，就選 Compatibility。</p></li><li><p>再按 <b class="k">Create</b>。編輯器打開，就完成了。</p></li><li><p>下次要打開，一樣先執行 Godot，在清單裡連按兩下你的專案。</p></li></ol><p>接著看<a href="../godot-1-read/">Godot 基礎：搭場景</a>。</p></section><section id="unity"><h2>Unity 6.7</h2><p>要先裝 Unity Hub。它是管理員，負責裝編輯器、開專案。</p><ol class="do"><li><p>到<a href="https://docs.unity.com/en-us/hub/install-hub-win-mac">官方說明頁</a>，照著下載 Unity Hub 並安裝。過程中要登入，沒有帳號就先註冊一個。</p></li><li><p>會看到授權條款。個人版（Personal）免費，條件是最近十二個月的收入沒有超過 20 萬美元。自己讀過，再決定要不要同意。</p></li><li><p>左邊選 <b class="k">Installs</b>，再按 <b class="k">Install Editor</b>。</p></li><li><p>找到 Unity 6.7 LTS，按 Install。版本編號會寫 6000.7 開頭。LTS 的意思是官方會修比較久。</p></li><li><p>接著會問要加裝什麼，叫 Modules。先照預設就好，之後還可以再加。然後等它裝完。</p></li><li><p>左邊選 <b class="k">Projects</b>，按 <b class="k">New project</b>。</p></li><li><p>上方的 Editor version 選 6.7。範本選 <b class="k">Universal 3D</b>。旁邊有 Download template 的話，要先按它。</p></li><li><p>Project name 填 <code>CoinGame</code>，Location 選 <code>C:\Games</code>，再按 <b class="k">Create project</b>。第一次會等比較久。</p></li><li><p>下次要打開，就到 Hub 的 Projects，點你的專案。</p></li></ol><p>接著看<a href="../unity-1-read/">Unity 基礎：搭場景</a>。</p></section><section id="unreal"><h2>Unreal 5.9</h2><p>要先裝 Epic Games Launcher。它是 Epic 的啟動器，遊戲和引擎都從這裡裝。</p><ol class="do"><li><p>到<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/install-unreal-engine">官方說明頁</a>，照著下載 Epic Games Launcher 並安裝，然後登入。沒有帳號就先註冊一個。</p></li><li><p>左邊選 <b class="k">Unreal Engine</b>，再選上方的 <b class="k">Library</b>。</p></li><li><p>在 ENGINE VERSIONS 旁邊按 <b class="k">＋</b>，版本選 5.9，再按 Install。</p></li><li><p>會先問用途方案，再看到授權條款。自己讀過，再決定要不要同意。</p></li><li><p>按 <b class="k">Browse</b> 可以換安裝位置。硬碟不夠，就選空間大的那顆。</p></li><li><p>按 <b class="k">Options</b> 可以少裝一點。Engine Source、Editor symbols for debugging，還有用不到的手機平台，這些課都不會用到。Templates and Feature Packs 要留著。</p></li><li><p>按 Install，等它裝完。檔案很大，記得接電源。</p></li><li><p>裝好後按 <b class="k">Launch</b>。左邊選 Games，再選 <b class="k">Blank</b>。</p></li><li><p>寫程式的方式選 <b class="k">Blueprint</b>，藍圖。Project Location 選 <code>C:\Games</code>，Project Name 填 <code>CoinGame</code>，再按 Create。</p></li><li><p>下次要打開，就在 Library 往下找 My Projects，連按兩下你的專案。</p></li></ol><p>接著看<a href="../unreal-1-read/">Unreal 基礎：搭場景</a>。</p></section><section id="help"><h2>卡住先看這裡</h2><details><summary>裝到的版本跟教學不一樣，可以嗎？</summary><p>前兩個數字一樣就可以。例如教學是 5.9，你裝到 5.9.2，沒有問題。前兩個數字不同，按鈕位置可能會變，新手建議裝一樣的。</p></details><details><summary>Windows 跳出警告，不讓我打開</summary><p>先確認檔案是從官網下載的。不是的話就刪掉，重新去官網抓。是的話，再看清楚警告寫什麼，不確定就截圖問老師。</p></details><details><summary>打開專案要等很久</summary><p>第一次開都會比較久，因為引擎在整理素材。等它跑完，下次就會快很多。</p></details><details><summary>可以用新版打開舊專案嗎？</summary><p>先複製一份再開。新版打開過以後，舊版常常就打不開了。交作業前，也不要突然換版本。</p></details><details><summary>學校電腦和家裡電腦都要用</summary><p>兩邊裝一樣的版本。專案不要放雲端同步資料夾，改用「存版本」那一課教的 Git（<a href="../godot-9-read/">Godot</a>、<a href="../unity-9-read/">Unity</a>、<a href="../unreal-9-read/">Unreal</a>），或把整個資料夾壓縮起來帶著走。</p></details></section>
+</main>
+<script>
+{
+const K='et-'+document.body.dataset.p;let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch{}
+document.querySelectorAll('.check input').forEach((c,i)=>{c.checked=!!d[i];c.onchange=()=>{d[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch{}}});
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const p=b.parentNode.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='複製好了'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl＋C'}setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>
