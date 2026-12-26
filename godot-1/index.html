@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Godot 基礎樣片</title>
-<meta name="description" content="Godot 4.8 新手教學影片頁。上方是可播放的教學影片，下方是可點的章節，按了會跳到那一段。深色頁面，藍色與黃色標示。適合第一次碰遊戲引擎的學生，也可稱為 Godot 入門課、3D 場景教學。">
+<title>Godot 基礎教學影片</title>
+<meta name="description" content="Godot 4.8 基礎教學影片頁，主題是用節點搭出第一個 3D 畫面。上方是可播放的影片，下方是可點的章節。深色頁面。">
 <style>
 :root{color-scheme:dark;--bg:#12151b;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--ac:#478cbf;--hi:#ffc83c}
 *{box-sizing:border-box;min-width:0}
@@ -27,12 +27,13 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 <h1>Godot 基礎：用節點搭出第一個 3D 畫面</h1>
 <p>Godot 4.8，給沒碰過遊戲引擎的同學。旁白是用本人聲音樣本由 AI 合成的。</p>
 <video poster="../godot-1.jpg" id="v" controls playsinline preload="metadata" src="godot-1.mp4"></video>
+<p style="margin:-8px 0 22px"><a style="color:var(--hi)" href="../godot-1-read/">不方便看影片？看圖文版，一步一張圖</a></p>
 <h2>章節</h2>
 <div id="ch"></div>
 </main>
 <script>
 {
-const C=[[0,'開場'],[28.7,'認識介面'],[72.5,'節點和場景'],[108.6,'放一塊地板'],[194.8,'相機和燈光'],[272.7,'執行看看'],[300.6,'把方塊變成零件'],[405.4,'收尾']];
+const C=[[0, "開場"], [28.9, "認識介面"], [72.7, "節點和場景"], [108.8, "放一塊地板"], [195.0, "相機和燈光"], [272.9, "執行看看"], [300.8, "把方塊變成零件"], [405.6, "收尾"]];
 const v=document.getElementById('v'),box=document.getElementById('ch');
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 box.innerHTML=C.map(([t,n],i)=>`<button id="c${i}" data-t="${t}"><b>${f(t)}</b>${n}</button>`).join('');

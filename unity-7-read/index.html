@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unity 進階第三集圖文版：用資料檔決定方塊的分數</title>
+<meta name="description" content="Unity 6.7 圖文教學頁，主題是用資料檔決定方塊的分數。照順序一步一張圖、一句說明，最後附完整程式和複製按鈕，不用看影片也能照著做。深色頁面。">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1c212a;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--ac:#3fae6a;--hi:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 64px}
+header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;margin-bottom:28px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:52px 0 18px}
+h3{font-size:20px;margin:28px 0 4px}
+p{margin:0 0 10px;text-wrap:pretty}
+header p,.note,#code>p{color:var(--dim)}
+a{color:var(--hi)}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+figure{margin:0;display:grid;gap:8px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:44px}
+nav a:hover{border-color:var(--ac)}
+.step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;margin-bottom:28px;align-items:start}
+.step b{color:var(--hi);font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.code{position:relative}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;tab-size:4;font:15px/1.6 Consolas,"Cascadia Mono",monospace}
+.code button{position:absolute;top:10px;right:10px;font:inherit;font-size:15px;min-height:44px;padding:6px 16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.code button:hover{border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:760px){header,.step{grid-template-columns:minmax(0,1fr);gap:12px}header figure,.step>div{order:-1}.step p{margin-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../#unity">← 回學習指引</a></p>
+<header>
+<div><h1>用資料檔決定方塊的分數</h1><p>Unity 6.7，適合看過進階第一集的同學。照著圖一步一步做，不看影片也可以。點圖會放大。</p><p>學完會做：把分數和顏色從程式搬到資料檔、做出會扣分的紅色方塊、邊玩邊調數字。</p><p><a href="../unity-7/">想看影片版，點這裡</a></p></div>
+<figure><img src="img/s02.jpg" width="1440" height="810" alt="完成的樣子"></figure>
+</header>
+<nav aria-label="章節"><a href="#c1">開場</a><a href="#c4">做一張空白的資料卡</a><a href="#c9">填三張卡片</a><a href="#c13">讓方塊看卡片做事</a><a href="#c16">把卡片發給方塊</a><a href="#c24">邊玩邊調</a><a href="#c28">收尾</a><a href="#code">完整程式</a></nav>
+<section id="c1"><h2>開場</h2><div class="step clip"><figure><video src="clip/s02.mp4" poster="img/s02.jpg" muted loop playsinline controls preload="none" aria-label="做完會像這樣。黃色一分，藍色三分，紅色會扣兩分，要小心閃開。"></video></figure><div><b>1</b><p>做完會像這樣。黃色一分，藍色三分，紅色會扣兩分，要小心閃開。</p></div></div><div class="step ed"><figure><a href="img/s03-1.jpg" target="_blank" rel="noopener"><img src="img/s03-1.jpg" width="1440" height="810" loading="lazy" alt="我們從進階第一集的成品接著做。現在每個方塊都一樣，撿到就加一分。"></a></figure><div><b>2</b><p>我們從進階第一集的成品接著做。現在每個方塊都一樣，撿到就加一分。</p></div></div><div class="step card"><figure><a href="img/s04-1.jpg" target="_blank" rel="noopener"><img src="img/s04-1.jpg" width="1440" height="730" loading="lazy" alt="如果把分數寫在程式裡，每調一次，就要改一次程式。負責企劃的同學，也不敢自己動。"></a></figure><div><b>3</b><p>如果把分數寫在程式裡，每調一次，就要改一次程式。負責企劃的同學，也不敢自己動。</p></div></div></section><section id="c4"><h2>做一張空白的資料卡</h2><div class="step card"><figure><a href="img/s05-1.jpg" target="_blank" rel="noopener"><img src="img/s05-1.jpg" width="1440" height="730" loading="lazy" alt="所以我們把數字搬出來，放進資料檔。Unity 裡面叫 ScriptableObject，可以把它想成一張資料卡。"></a></figure><div><b>4</b><p>所以我們把數字搬出來，放進資料檔。Unity 裡面叫 ScriptableObject，可以把它想成一張資料卡。</p></div></div><div class="step ed"><figure><a href="img/s06-1.jpg" target="_blank" rel="noopener"><img src="img/s06-1.jpg" width="1440" height="810" loading="lazy" alt="先決定卡片上有哪些欄位。在 Scripts 資料夾按右鍵，選 Create、Scripting，再選 ScriptableObject Script，取名叫 CoinData。"></a><a href="img/s06-2.jpg" target="_blank" rel="noopener"><img src="img/s06-2.jpg" width="1440" height="810" loading="lazy" alt="先決定卡片上有哪些欄位。在 Scripts 資料夾按右鍵，選 Create、Scripting，再選 ScriptableObject Script，取名叫 CoinData。"></a></figure><div><b>5</b><p>先決定卡片上有哪些欄位。在 Scripts 資料夾按右鍵，選 Create、Scripting，再選 ScriptableObject Script，取名叫 CoinData。</p></div></div><div class="step code"><figure><a href="img/s07-1.jpg" target="_blank" rel="noopener"><img src="img/s07-1.jpg" width="1440" height="730" loading="lazy" alt="Unity 幫我們寫好外框了。注意冒號後面是 ScriptableObject，不是平常的 MonoBehaviour。因為它只放資料，不會掛在物件上。"></a></figure><div><b>6</b><p>Unity 幫我們寫好外框了。注意冒號後面是 ScriptableObject，不是平常的 MonoBehaviour。因為它只放資料，不會掛在物件上。</p><p>上面這一行 CreateAssetMenu，會在右鍵的選單裡，多加一個 CoinData。等一下，就用它來做卡片。</p></div></div><div class="step code"><figure><a href="img/s09-1.jpg" target="_blank" rel="noopener"><img src="img/s09-1.jpg" width="1440" height="730" loading="lazy" alt="大括號裡面寫兩個欄位，顏色和分數。後面的值是預設值，黃色、一分。"></a></figure><div><b>7</b><p>大括號裡面寫兩個欄位，顏色和分數。後面的值是預設值，黃色、一分。</p></div></div></section><section id="c9"><h2>填三張卡片</h2><div class="step ed"><figure><a href="img/s10-1.jpg" target="_blank" rel="noopener"><img src="img/s10-1.jpg" width="1440" height="810" loading="lazy" alt="現在來填卡片。開一個資料夾叫 Data，按右鍵選 Create，Scriptable Objects 裡面，就有剛剛的 CoinData。取名叫 gold。"></a><a href="img/s10-2.jpg" target="_blank" rel="noopener"><img src="img/s10-2.jpg" width="1440" height="810" loading="lazy" alt="現在來填卡片。開一個資料夾叫 Data，按右鍵選 Create，Scriptable Objects 裡面，就有剛剛的 CoinData。取名叫 gold。"></a><a href="img/s10-3.jpg" target="_blank" rel="noopener"><img src="img/s10-3.jpg" width="1440" height="810" loading="lazy" alt="現在來填卡片。開一個資料夾叫 Data，按右鍵選 Create，Scriptable Objects 裡面，就有剛剛的 CoinData。取名叫 gold。"></a></figure><div><b>8</b><p>現在來填卡片。開一個資料夾叫 Data，按右鍵選 Create，Scriptable Objects 裡面，就有剛剛的 CoinData。取名叫 gold。</p></div></div><div class="step ed"><figure><a href="img/s11-1.jpg" target="_blank" rel="noopener"><img src="img/s11-1.jpg" width="1440" height="810" loading="lazy" alt="點一下 gold，右邊就是剛剛寫的兩個欄位。黃色、一分，剛好就是預設值，不用改。"></a><a href="img/s11-2.jpg" target="_blank" rel="noopener"><img src="img/s11-2.jpg" width="1440" height="810" loading="lazy" alt="點一下 gold，右邊就是剛剛寫的兩個欄位。黃色、一分，剛好就是預設值，不用改。"></a></figure><div><b>9</b><p>點一下 gold，右邊就是剛剛寫的兩個欄位。黃色、一分，剛好就是預設值，不用改。</p></div></div><div class="step ed"><figure><a href="img/s12-1.jpg" target="_blank" rel="noopener"><img src="img/s12-1.jpg" width="1440" height="810" loading="lazy" alt="第二張用複製的。按 Ctrl 加 D，改名叫 blue，顏色改成藍色，分數填 3。"></a><a href="img/s12-2.jpg" target="_blank" rel="noopener"><img src="img/s12-2.jpg" width="1440" height="810" loading="lazy" alt="第二張用複製的。按 Ctrl 加 D，改名叫 blue，顏色改成藍色，分數填 3。"></a></figure><div><b>10</b><p>第二張用複製的。按 Ctrl 加 D，改名叫 blue，顏色改成藍色，分數填 3。</p></div></div><div class="step ed"><figure><a href="img/s13-1.jpg" target="_blank" rel="noopener"><img src="img/s13-1.jpg" width="1440" height="810" loading="lazy" alt="第三張叫 red，顏色改成紅色，分數填負 2。扣分就是加上一個負的數字，不用另外寫。"></a><a href="img/s13-2.jpg" target="_blank" rel="noopener"><img src="img/s13-2.jpg" width="1440" height="810" loading="lazy" alt="第三張叫 red，顏色改成紅色，分數填負 2。扣分就是加上一個負的數字，不用另外寫。"></a></figure><div><b>11</b><p>第三張叫 red，顏色改成紅色，分數填負 2。扣分就是加上一個負的數字，不用另外寫。</p></div></div></section><section id="c13"><h2>讓方塊看卡片做事</h2><div class="step code"><figure><a href="img/s14-1.jpg" target="_blank" rel="noopener"><img src="img/s14-1.jpg" width="1440" height="730" loading="lazy" alt="打開 Coin 的腳本，加一個 data，型別是 CoinData。意思是，每個方塊手上拿一張卡片。"></a></figure><div><b>12</b><p>打開 Coin 的腳本，加一個 data，型別是 CoinData。意思是，每個方塊手上拿一張卡片。</p></div></div><div class="step code"><figure><a href="img/s15-1.jpg" target="_blank" rel="noopener"><img src="img/s15-1.jpg" width="1440" height="730" loading="lazy" alt="遊戲開始的時候，把自己的材質，換成卡片上寫的顏色。"></a></figure><div><b>13</b><p>遊戲開始的時候，把自己的材質，換成卡片上寫的顏色。</p></div></div><div class="step code"><figure><a href="img/s16-1.jpg" target="_blank" rel="noopener"><img src="img/s16-1.jpg" width="1440" height="730" loading="lazy" alt="原本的事件只說「我被撿走了」。現在加上 int，順便把卡片上的分數，一起告訴別人。"></a></figure><div><b>14</b><p>原本的事件只說「我被撿走了」。現在加上 int，順便把卡片上的分數，一起告訴別人。</p></div></div></section><section id="c16"><h2>把卡片發給方塊</h2><div class="step code"><figure><a href="img/s17-1.jpg" target="_blank" rel="noopener"><img src="img/s17-1.jpg" width="1440" height="730" loading="lazy" alt="再打開 Game。數量改成 9，加一個過關分數 goal，還有一個 kinds。後面的中括號，表示可以放很多張。"></a></figure><div><b>15</b><p>再打開 Game。數量改成 9，加一個過關分數 goal，還有一個 kinds。後面的中括號，表示可以放很多張。</p></div></div><div class="step code"><figure><a href="img/s18-1.jpg" target="_blank" rel="noopener"><img src="img/s18-1.jpg" width="1440" height="730" loading="lazy" alt="產生方塊的時候，照順序發卡片。這個百分比符號是取餘數，發完第三張，就回到第一張。"></a></figure><div><b>16</b><p>產生方塊的時候，照順序發卡片。這個百分比符號是取餘數，發完第三張，就回到第一張。</p></div></div><div class="step code"><figure><a href="img/s19-1.jpg" target="_blank" rel="noopener"><img src="img/s19-1.jpg" width="1440" height="730" loading="lazy" alt="加分的地方，收下傳過來的 points，把加 1 改成加 points。"></a></figure><div><b>17</b><p>加分的地方，收下傳過來的 points，把加 1 改成加 points。</p></div></div><div class="step code"><figure><a href="img/s20-1.jpg" target="_blank" rel="noopener"><img src="img/s20-1.jpg" width="1440" height="730" loading="lazy" alt="過關條件也要改成大於等於。因為分數一次會跳三分，可能從 7 直接跳到 10，用等於會錯過。"></a></figure><div><b>18</b><p>過關條件也要改成大於等於。因為分數一次會跳三分，可能從 7 直接跳到 10，用等於會錯過。</p></div></div><div class="step ed"><figure><a href="img/s21-1.jpg" target="_blank" rel="noopener"><img src="img/s21-1.jpg" width="1440" height="810" loading="lazy" alt="回到 Unity，點 Game。Count 還是 8，因為 Unity 記得之前填的數字。所以要在這裡改成 9。"></a><a href="img/s21-2.jpg" target="_blank" rel="noopener"><img src="img/s21-2.jpg" width="1440" height="810" loading="lazy" alt="回到 Unity，點 Game。Count 還是 8，因為 Unity 記得之前填的數字。所以要在這裡改成 9。"></a><a href="img/s21-3.jpg" target="_blank" rel="noopener"><img src="img/s21-3.jpg" width="1440" height="810" loading="lazy" alt="回到 Unity，點 Game。Count 還是 8，因為 Unity 記得之前填的數字。所以要在這裡改成 9。"></a></figure><div><b>19</b><p>回到 Unity，點 Game。Count 還是 8，因為 Unity 記得之前填的數字。所以要在這裡改成 9。</p></div></div><div class="step ed"><figure><a href="img/s22-1.jpg" target="_blank" rel="noopener"><img src="img/s22-1.jpg" width="1440" height="810" loading="lazy" alt="再來放卡片。先按右上角的鎖頭，把這個面板固定住，不然一點別的東西，它就換掉了。"></a></figure><div><b>20</b><p>再來放卡片。先按右上角的鎖頭，把這個面板固定住，不然一點別的東西，它就換掉了。</p><p class=note>鎖頭在 Inspector 面板的右上角，三個點的左邊。</p></div></div><div class="step ed"><figure><a href="img/s23-1.jpg" target="_blank" rel="noopener"><img src="img/s23-1.jpg" width="1440" height="810" loading="lazy" alt="把三張卡片一起選起來，拖到 Kinds 上面放開。放好以後，記得把鎖頭按回來。"></a><a href="img/s23-2.jpg" target="_blank" rel="noopener"><img src="img/s23-2.jpg" width="1440" height="810" loading="lazy" alt="把三張卡片一起選起來，拖到 Kinds 上面放開。放好以後，記得把鎖頭按回來。"></a></figure><div><b>21</b><p>把三張卡片一起選起來，拖到 Kinds 上面放開。放好以後，記得把鎖頭按回來。</p></div></div><div class="step ed"><figure><a href="img/s24-1.jpg" target="_blank" rel="noopener"><img src="img/s24-1.jpg" width="1440" height="810" loading="lazy" alt="執行看看，注意下面的 Console。撿到藍色，一次跳三分。碰到紅色，分數就往下掉。"></a><a href="img/s24-2.jpg" target="_blank" rel="noopener"><img src="img/s24-2.jpg" width="1440" height="810" loading="lazy" alt="執行看看，注意下面的 Console。撿到藍色，一次跳三分。碰到紅色，分數就往下掉。"></a></figure><div><b>22</b><p>執行看看，注意下面的 Console。撿到藍色，一次跳三分。碰到紅色，分數就往下掉。</p></div></div></section><section id="c24"><h2>邊玩邊調</h2><div class="step ed"><figure><a href="img/s25-1.jpg" target="_blank" rel="noopener"><img src="img/s25-1.jpg" width="1440" height="810" loading="lazy" alt="重點來了。遊戲還在跑，我們直接點開 blue，把 3 改成 5。下一個藍色，馬上就變成加 5 分。"></a><a href="img/s25-2.jpg" target="_blank" rel="noopener"><img src="img/s25-2.jpg" width="1440" height="810" loading="lazy" alt="重點來了。遊戲還在跑，我們直接點開 blue，把 3 改成 5。下一個藍色，馬上就變成加 5 分。"></a><a href="img/s25-3.jpg" target="_blank" rel="noopener"><img src="img/s25-3.jpg" width="1440" height="810" loading="lazy" alt="重點來了。遊戲還在跑，我們直接點開 blue，把 3 改成 5。下一個藍色，馬上就變成加 5 分。"></a></figure><div><b>23</b><p>重點來了。遊戲還在跑，我們直接點開 blue，把 3 改成 5。下一個藍色，馬上就變成加 5 分。</p></div></div><div class="step ed"><figure><a href="img/s26-1.jpg" target="_blank" rel="noopener"><img src="img/s26-1.jpg" width="1440" height="810" loading="lazy" alt="停下來再看，還是 5，沒有變回去。平常執行中改場景裡的東西，一停就會還原，資料檔不會。"></a><a href="img/s26-2.jpg" target="_blank" rel="noopener"><img src="img/s26-2.jpg" width="1440" height="810" loading="lazy" alt="停下來再看，還是 5，沒有變回去。平常執行中改場景裡的東西，一停就會還原，資料檔不會。"></a></figure><div><b>24</b><p>停下來再看，還是 5，沒有變回去。平常執行中改場景裡的東西，一停就會還原，資料檔不會。</p></div></div><div class="step card"><figure><a href="img/s27-1.jpg" target="_blank" rel="noopener"><img src="img/s27-1.jpg" width="1440" height="730" loading="lazy" alt="這很方便，但是也要小心，試玩的時候亂改，也會真的留下來。另外，做成執行檔以後，只能讀，不能拿來存檔。"></a></figure><div><b>25</b><p>這很方便，但是也要小心，試玩的時候亂改，也會真的留下來。另外，做成執行檔以後，只能讀，不能拿來存檔。</p></div></div><div class="step card"><figure><a href="img/s28-1.jpg" target="_blank" rel="noopener"><img src="img/s28-1.jpg" width="1440" height="730" loading="lazy" alt="還有一件事。三個藍色方塊，看的是同一張卡片，改了會一起變。每個方塊自己會變的東西，要放在方塊身上。"></a></figure><div><b>26</b><p>還有一件事。三個藍色方塊，看的是同一張卡片，改了會一起變。每個方塊自己會變的東西，要放在方塊身上。</p></div></div></section><section id="c28"><h2>收尾</h2><div class="step card"><figure><a href="img/s29-1.jpg" target="_blank" rel="noopener"><img src="img/s29-1.jpg" width="1440" height="730" loading="lazy" alt="兩個常見狀況。右鍵選單找不到 CoinData，先看 Console 有沒有紅字。程式有錯，選單就不會更新。"></a></figure><div><b>27</b><p>兩個常見狀況。右鍵選單找不到 CoinData，先看 Console 有沒有紅字。程式有錯，選單就不會更新。</p><p>一執行就出現紅字，檢查 Kinds 裡面，有沒有放進三張卡片。</p></div></div><div class="step card"><figure><a href="img/s31-1.jpg" target="_blank" rel="noopener"><img src="img/s31-1.jpg" width="1440" height="730" loading="lazy" alt="複習一下。會一直調整的數字放資料檔，程式只負責照著做。"></a></figure><div><b>28</b><p>複習一下。會一直調整的數字放資料檔，程式只負責照著做。</p></div></div><div class="step card"><figure><a href="img/s32-1.jpg" target="_blank" rel="noopener"><img src="img/s32-1.jpg" width="1440" height="730" loading="lazy" alt="回家練習：複製一張新卡片，做出紫色、十分的稀有方塊。你會發現，程式真的不用改。"></a></figure><div><b>29</b><p>回家練習：複製一張新卡片，做出紫色、十分的稀有方塊。你會發現，程式真的不用改。</p></div></div></section>
+<section id="code"><h2>完整程式</h2><p>做完以後會長這樣。卡住的時候可以拿來對照。</p><h3>CoinData.cs</h3><p>資料卡片：一種方塊的顏色和分數。</p><div class="code"><button type="button" id="copy0">複製</button><pre><code>using UnityEngine;
+
+[CreateAssetMenu(fileName = &quot;CoinData&quot;, menuName = &quot;Scriptable Objects/CoinData&quot;)]
+public class CoinData : ScriptableObject
+{
+    public Color color = Color.yellow;
+    public int points = 1;
+}</code></pre></div><h3>Coin.cs</h3><p>掛在 Coin 上：照卡片換顏色，被撿走時送出分數。</p><div class="code"><button type="button" id="copy1">複製</button><pre><code>using System;
+using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    public CoinData data;
+    public static event Action&lt;int&gt; Collected;
+
+    void Start()
+    {
+        GetComponent&lt;Renderer&gt;().material.color = data.color;
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag(&quot;Player&quot;))
+        {
+            Collected?.Invoke(data.points);
+            Destroy(gameObject);
+        }
+    }
+}</code></pre></div><h3>Game.cs</h3><p>掛在 Game 上：發卡片給每個方塊、算分數。</p><div class="code"><button type="button" id="copy2">複製</button><pre><code>using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class Game : MonoBehaviour
+{
+    [SerializeField] GameObject coinPrefab;
+    [SerializeField] int count = 9;
+    [SerializeField] int goal = 8;
+    [SerializeField] CoinData[] kinds;
+    int score = 0;
+
+    void OnEnable()  { Coin.Collected += AddScore; }
+    void OnDisable() { Coin.Collected -= AddScore; }
+
+    void Start()
+    {
+        for (int i = 0; i &lt; count; i++)
+        {
+            Vector3 pos = new Vector3(Random.Range(-5f, 5f), 0.5f, Random.Range(-5f, 5f));
+            GameObject coin = Instantiate(coinPrefab, pos, Quaternion.identity);
+            coin.GetComponent&lt;Coin&gt;().data = kinds[i % kinds.Length];
+        }
+    }
+
+    void Update()
+    {
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    void AddScore(int points)
+    {
+        score = score + points;
+        Debug.Log(&quot;分數：&quot; + score);
+        if (score &gt;= goal)
+        {
+            Debug.Log(&quot;過關！&quot;);
+        }
+    }
+}</code></pre></div></section>
+</main>
+<script>
+{
+document.querySelectorAll('.code button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='複製好了'}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl＋C'}setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>

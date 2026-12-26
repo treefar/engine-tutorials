@@ -1,6 +1,6 @@
 # 三個遊戲引擎，選一個開始學
 
-Godot、Unity、Unreal 的中文學習指引、33 支教學影片與官方教學清單。
+Godot、Unity、Unreal 的中文學習指引、33 支教學影片、每支的圖文版，還有官方教學清單。
 
 網頁：https://treefar.link/engine-tutorials/
 

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godot 進階第五集圖文版：請 AI 幫忙寫程式</title>
+<meta name="description" content="Godot 4.8 圖文教學頁，主題是請 AI 幫忙寫程式。照順序一步一張圖、一句說明，最後附完整程式和複製按鈕，不用看影片也能照著做。深色頁面。">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1c212a;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--ac:#478cbf;--hi:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 64px}
+header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;margin-bottom:28px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:52px 0 18px}
+h3{font-size:20px;margin:28px 0 4px}
+p{margin:0 0 10px;text-wrap:pretty}
+header p,.note,#code>p{color:var(--dim)}
+a{color:var(--hi)}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+figure{margin:0;display:grid;gap:8px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:44px}
+nav a:hover{border-color:var(--ac)}
+.step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;margin-bottom:28px;align-items:start}
+.step b{color:var(--hi);font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.code{position:relative}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;tab-size:4;font:15px/1.6 Consolas,"Cascadia Mono",monospace}
+.code button{position:absolute;top:10px;right:10px;font:inherit;font-size:15px;min-height:44px;padding:6px 16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.code button:hover{border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:760px){header,.step{grid-template-columns:minmax(0,1fr);gap:12px}header figure,.step>div{order:-1}.step p{margin-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../#godot">← 回學習指引</a></p>
+<header>
+<div><h1>請 AI 幫忙寫程式</h1><p>Godot 4.8，適合看過進階第四集（Git）的同學。照著圖一步一步做，不看影片也可以。點圖會放大。</p><p>學完會做：動手前先存版本、把問題講清楚、試玩驗收、用 git diff 核對 AI 改了哪裡。</p><p><a href="../godot-10/">想看影片版，點這裡</a></p></div>
+<figure><img src="img/s22.jpg" width="1440" height="810" alt="完成的樣子"></figure>
+</header>
+<nav aria-label="章節"><a href="#c1">開場</a><a href="#c4">先隨便問問看</a><a href="#c14">把話講清楚</a><a href="#c19">自己驗收</a><a href="#c24">收尾</a><a href="#code">完整程式</a></nav>
+<section id="c1"><h2>開場</h2><div class="step card"><figure><a href="img/s02-1.jpg" target="_blank" rel="noopener"><img src="img/s02-1.jpg" width="1440" height="730" loading="lazy" alt="AI 寫程式很快，但它看不到你的專案，沒講的地方就用猜的。猜錯了，遊戲就壞掉。"></a></figure><div><b>1</b><p>AI 寫程式很快，但它看不到你的專案，沒講的地方就用猜的。猜錯了，遊戲就壞掉。</p></div></div><div class="step card"><figure><a href="img/s03-1.jpg" target="_blank" rel="noopener"><img src="img/s03-1.jpg" width="1440" height="730" loading="lazy" alt="所以我們照四步走。先存版本，把話講清楚，自己試玩，再看它改了哪裡。"></a></figure><div><b>2</b><p>所以我們照四步走。先存版本，把話講清楚，自己試玩，再看它改了哪裡。</p></div></div><div class="step ed"><figure><a href="img/s04-1.jpg" target="_blank" rel="noopener"><img src="img/s04-1.jpg" width="1440" height="810" loading="lazy" alt="繼續用上一集的遊戲。球會用方向鍵移動，現在想加一個功能：按住 Shift，球跑得更快。"></a></figure><div><b>3</b><p>繼續用上一集的遊戲。球會用方向鍵移動，現在想加一個功能：按住 Shift，球跑得更快。</p></div></div></section><section id="c4"><h2>先隨便問問看</h2><div class="step term"><figure><a href="img/s05-1.jpg" target="_blank" rel="noopener"><img src="img/s05-1.jpg" width="1440" height="730" loading="lazy" alt="問 AI 之前，先確定版本都存好了。輸入 git status，看到 working tree clean，就是都存好了。"></a></figure><div><b>4</b><p>問 AI 之前，先確定版本都存好了。輸入 git status，看到 working tree clean，就是都存好了。</p></div></div><div class="step chat"><figure><a href="img/s06-1.jpg" target="_blank" rel="noopener"><img src="img/s06-1.jpg" width="1440" height="730" loading="lazy" alt="先用很隨便的問法。只說球用方向鍵移動，幫我加上按住 Shift 衝刺。"></a></figure><div><b>5</b><p>先用很隨便的問法。只說球用方向鍵移動，幫我加上按住 Shift 衝刺。</p></div></div><div class="step chat"><figure><a href="img/s07-1.jpg" target="_blank" rel="noopener"><img src="img/s07-1.jpg" width="1440" height="730" loading="lazy" alt="它馬上寫了一大段。可是看第一句，它假設你的球是 CharacterBody2D，那是平面遊戲用的，我們的球是 3D。"></a></figure><div><b>6</b><p>它馬上寫了一大段。可是看第一句，它假設你的球是 CharacterBody2D，那是平面遊戲用的，我們的球是 3D。</p></div></div><div class="step chat"><figure><a href="img/s08-1.jpg" target="_blank" rel="noopener"><img src="img/s08-1.jpg" width="1440" height="730" loading="lazy" alt="它還自己加了冷卻時間，就是衝完要等一下才能再衝。我們沒有要這個。"></a></figure><div><b>7</b><p>它還自己加了冷卻時間，就是衝完要等一下才能再衝。我們沒有要這個。</p></div></div><div class="step ed"><figure><a href="img/s09-1.jpg" target="_blank" rel="noopener"><img src="img/s09-1.jpg" width="1440" height="810" loading="lazy" alt="如果沒注意，就整段貼上去，存檔。"></a></figure><div><b>8</b><p>如果沒注意，就整段貼上去，存檔。</p></div></div><div class="step game"><figure><video src="clip/s10.mp4" poster="img/s10.jpg" muted loop playsinline controls preload="none" aria-label="執行看看。按什麼鍵，球都不動了。"></video></figure><div><b>9</b><p>執行看看。按什麼鍵，球都不動了。</p></div></div><div class="step ed"><figure><a href="img/s11-1.jpg" target="_blank" rel="noopener"><img src="img/s11-1.jpg" width="1440" height="810" loading="lazy" alt="編輯器下面有紅字。意思是，這個程式是給 2D 用的，不能裝在 3D 的球上。"></a></figure><div><b>10</b><p>編輯器下面有紅字。意思是，這個程式是給 2D 用的，不能裝在 3D 的球上。</p></div></div><div class="step chat"><figure><a href="img/s12-1.jpg" target="_blank" rel="noopener"><img src="img/s12-1.jpg" width="1440" height="730" loading="lazy" alt="其實它最後有說，把節點類型和現在的程式告訴它，它才能改對。"></a></figure><div><b>11</b><p>其實它最後有說，把節點類型和現在的程式告訴它，它才能改對。</p></div></div><div class="step card"><figure><a href="img/s13-1.jpg" target="_blank" rel="noopener"><img src="img/s13-1.jpg" width="1440" height="730" loading="lazy" alt="我用同一句話問了四次，四次都猜成 2D。不是它笨，是我們沒講。"></a></figure><div><b>12</b><p>我用同一句話問了四次，四次都猜成 2D。不是它笨，是我們沒講。</p></div></div><div class="step term"><figure><a href="img/s14-1.jpg" target="_blank" rel="noopener"><img src="img/s14-1.jpg" width="1440" height="730" loading="lazy" alt="先退回去。輸入 git restore，空一格，再加一個點，球的程式就回到問 AI 之前。"></a></figure><div><b>13</b><p>先退回去。輸入 git restore，空一格，再加一個點，球的程式就回到問 AI 之前。</p></div></div></section><section id="c14"><h2>把話講清楚</h2><div class="step chat"><figure><a href="img/s15-1.jpg" target="_blank" rel="noopener"><img src="img/s15-1.jpg" width="1440" height="730" loading="lazy" alt="重新問一次。第一句講版本，還有球是 CharacterBody3D。接著，把球現在的程式整份貼上去。"></a></figure><div><b>14</b><p>重新問一次。第一句講版本，還有球是 CharacterBody3D。接著，把球現在的程式整份貼上去。</p></div></div><div class="step chat"><figure><a href="img/s16-1.jpg" target="_blank" rel="noopener"><img src="img/s16-1.jpg" width="1440" height="730" loading="lazy" alt="再講要什麼：按住 Shift，速度變成兩倍。數字講清楚，它就不用猜。"></a></figure><div><b>15</b><p>再講要什麼：按住 Shift，速度變成兩倍。數字講清楚，它就不用猜。</p></div></div><div class="step chat"><figure><a href="img/s17-1.jpg" target="_blank" rel="noopener"><img src="img/s17-1.jpg" width="1440" height="730" loading="lazy" alt="最後兩句很重要。只改需要改的地方，改完告訴我改了哪幾行。這樣你才看得完。"></a></figure><div><b>16</b><p>最後兩句很重要。只改需要改的地方，改完告訴我改了哪幾行。這樣你才看得完。</p></div></div><div class="step chat"><figure><a href="img/s18-1.jpg" target="_blank" rel="noopener"><img src="img/s18-1.jpg" width="1440" height="730" loading="lazy" alt="這次的回答短多了。球是 3D，而且它先算出現在的速度，有按 Shift 就乘以二。"></a></figure><div><b>17</b><p>這次的回答短多了。球是 3D，而且它先算出現在的速度，有按 Shift 就乘以二。</p></div></div><div class="step chat"><figure><a href="img/s19-1.jpg" target="_blank" rel="noopener"><img src="img/s19-1.jpg" width="1440" height="730" loading="lazy" alt="它也照要求說明了：新增一行，修改兩行，其他沒有動。"></a></figure><div><b>18</b><p>它也照要求說明了：新增一行，修改兩行，其他沒有動。</p></div></div></section><section id="c19"><h2>自己驗收</h2><div class="step ed"><figure><a href="img/s20-1.jpg" target="_blank" rel="noopener"><img src="img/s20-1.jpg" width="1440" height="810" loading="lazy" alt="把新的程式貼上去，存檔。"></a></figure><div><b>19</b><p>把新的程式貼上去，存檔。</p></div></div><div class="step game"><figure><video src="clip/s21.mp4" poster="img/s21.jpg" muted loop playsinline controls preload="none" aria-label="執行，自己玩玩看。先不按 Shift，球和以前一樣快。"></video></figure><div><b>20</b><p>執行，自己玩玩看。先不按 Shift，球和以前一樣快。</p></div></div><div class="step game"><figure><video src="clip/s22.mp4" poster="img/s22.jpg" muted loop playsinline controls preload="none" aria-label="按住 Shift，球變快了。放開，又恢復原來的速度。方塊也照樣撿得到。"></video></figure><div><b>21</b><p>按住 Shift，球變快了。放開，又恢復原來的速度。方塊也照樣撿得到。</p></div></div><div class="step term"><figure><a href="img/s23-1.jpg" target="_blank" rel="noopener"><img src="img/s23-1.jpg" width="1440" height="730" loading="lazy" alt="再用 git diff 核對。綠色是新增，紅色是刪掉。真的只動了它說的那幾行。"></a></figure><div><b>22</b><p>再用 git diff 核對。綠色是新增，紅色是刪掉。真的只動了它說的那幾行。</p></div></div><div class="step term"><figure><a href="img/s24-1.jpg" target="_blank" rel="noopener"><img src="img/s24-1.jpg" width="1440" height="730" loading="lazy" alt="都沒問題，就用 add 和 commit 存成新版本。以後再請 AI 改，也不怕改壞。"></a></figure><div><b>23</b><p>都沒問題，就用 add 和 commit 存成新版本。以後再請 AI 改，也不怕改壞。</p></div></div></section><section id="c24"><h2>收尾</h2><div class="step card"><figure><a href="img/s25-1.jpg" target="_blank" rel="noopener"><img src="img/s25-1.jpg" width="1440" height="730" loading="lazy" alt="三個提醒。第一，密碼、姓名、學號這些資料，不要貼給 AI。"></a></figure><div><b>24</b><p>三個提醒。第一，密碼、姓名、學號這些資料，不要貼給 AI。</p><p>第二，看不懂的程式不要直接用。請它一行一行解釋，或請它換簡單的寫法。</p><p>第三，作業能不能用 AI，先問老師。用了，就寫清楚哪裡用了。</p></div></div><div class="step card"><figure><a href="img/s28-1.jpg" target="_blank" rel="noopener"><img src="img/s28-1.jpg" width="1440" height="730" loading="lazy" alt="有些 AI 工具可以直接打開專案，自己改檔案。方法一樣：先存版本，改完用 git diff 看。"></a></figure><div><b>25</b><p>有些 AI 工具可以直接打開專案，自己改檔案。方法一樣：先存版本，改完用 git diff 看。</p></div></div><div class="step card"><figure><a href="img/s29-1.jpg" target="_blank" rel="noopener"><img src="img/s29-1.jpg" width="1440" height="730" loading="lazy" alt="複習一下。先存版本，講清楚，自己試玩，再看差異。"></a></figure><div><b>26</b><p>複習一下。先存版本，講清楚，自己試玩，再看差異。</p></div></div><div class="step card"><figure><a href="img/s30-1.jpg" target="_blank" rel="noopener"><img src="img/s30-1.jpg" width="1440" height="730" loading="lazy" alt="回家練習：請 AI 改成，按住 Shift 時球變慢。問的時候，版本、程式、要什麼、只改哪裡，都要講。"></a></figure><div><b>27</b><p>回家練習：請 AI 改成，按住 Shift 時球變慢。問的時候，版本、程式、要什麼、只改哪裡，都要講。</p></div></div></section>
+<section id="code"><h2>完整程式</h2><p>做完以後會長這樣。卡住的時候可以拿來對照。</p><h3>問 AI 的話</h3><p>講清楚那一次問 AI 的話。可以照這個樣子，換成你自己的程式和需求。</p><div class="code"><button type="button" id="copy0">複製</button><pre><code>我用 Godot 4.8 做 3D 遊戲，球是 CharacterBody3D。
+這是球現在的程式：
+
+extends CharacterBody3D
+
+@export var speed = 6.0
+
+func _physics_process(delta):
+	var input = Input.get_vector(
+		&quot;ui_left&quot;, &quot;ui_right&quot;, &quot;ui_up&quot;, &quot;ui_down&quot;)
+	velocity.x = input.x * speed
+	velocity.z = input.y * speed
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	move_and_slide()
+
+請加上：按住 Shift 時，速度變成 2 倍。
+只改需要改的地方，其他不要動。
+改完告訴我改了哪幾行。</code></pre></div><h3>player.gd</h3><p>掛在 Player 上：AI 改好的版本，按住 Shift 會加速。</p><div class="code"><button type="button" id="copy1">複製</button><pre><code>extends CharacterBody3D
+
+@export var speed = 6.0
+
+func _physics_process(delta):
+	var input = Input.get_vector(
+		&quot;ui_left&quot;, &quot;ui_right&quot;, &quot;ui_up&quot;, &quot;ui_down&quot;)
+	var current_speed = speed * 2.0 if Input.is_key_pressed(KEY_SHIFT) else speed
+	velocity.x = input.x * current_speed
+	velocity.z = input.y * current_speed
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	move_and_slide()</code></pre></div></section>
+</main>
+<script>
+{
+document.querySelectorAll('.code button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='複製好了'}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl＋C'}setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>

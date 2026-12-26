@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unity 進階第二集圖文版：存檔、敵人狀態、找出為什麼卡、做材質</title>
+<meta name="description" content="Unity 6.7 圖文教學頁，主題是存檔、敵人狀態、找出為什麼卡、做材質。照順序一步一張圖、一句說明，最後附完整程式和複製按鈕，不用看影片也能照著做。深色頁面。">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1c212a;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--ac:#3fae6a;--hi:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 64px}
+header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;margin-bottom:28px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:52px 0 18px}
+h3{font-size:20px;margin:28px 0 4px}
+p{margin:0 0 10px;text-wrap:pretty}
+header p,.note,#code>p{color:var(--dim)}
+a{color:var(--hi)}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+figure{margin:0;display:grid;gap:8px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:44px}
+nav a:hover{border-color:var(--ac)}
+.step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;margin-bottom:28px;align-items:start}
+.step b{color:var(--hi);font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.code{position:relative}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;tab-size:4;font:15px/1.6 Consolas,"Cascadia Mono",monospace}
+.code button{position:absolute;top:10px;right:10px;font:inherit;font-size:15px;min-height:44px;padding:6px 16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.code button:hover{border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:760px){header,.step{grid-template-columns:minmax(0,1fr);gap:12px}header figure,.step>div{order:-1}.step p{margin-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../#unity">← 回學習指引</a></p>
+<header>
+<div><h1>存檔、敵人狀態、找出為什麼卡、做材質</h1><p>Unity 6.7，適合看過中階和進階的同學。照著圖一步一步做，不看影片也可以。點圖會放大。</p><p>學完會做：把最快紀錄存進檔案、用狀態控制敵人、用 Profiler 找出很慢的程式、用 Shader Graph 做溶解材質。</p><p><a href="../unity-6/">想看影片版，點這裡</a></p></div>
+<figure><img src="img/s02.jpg" width="1440" height="810" alt="完成的樣子"></figure>
+</header>
+<nav aria-label="章節"><a href="#c1">開場</a><a href="#c2">存最快紀錄</a><a href="#c11">敵人的狀態</a><a href="#c19">找出為什麼卡</a><a href="#c27">溶解的材質</a><a href="#c37">收尾</a><a href="#code">完整程式</a></nav>
+<section id="c1"><h2>開場</h2><div class="step clip"><figure><video src="clip/s02.mp4" poster="img/s02.jpg" muted loop playsinline controls preload="none" aria-label="做完會像這樣。敵人會巡邏，看到你才追，方塊撿到會慢慢溶掉，最快紀錄也會留下來。"></video></figure><div><b>1</b><p>做完會像這樣。敵人會巡邏，看到你才追，方塊撿到會慢慢溶掉，最快紀錄也會留下來。</p></div></div></section><section id="c2"><h2>存最快紀錄</h2><div class="step card"><figure><a href="img/s03-1.jpg" target="_blank" rel="noopener"><img src="img/s03-1.jpg" width="1440" height="730" loading="lazy" alt="先講存檔。變數只活在遊戲執行的時候，關掉就沒有了。要留下來，就要寫進檔案。"></a></figure><div><b>2</b><p>先講存檔。變數只活在遊戲執行的時候，關掉就沒有了。要留下來，就要寫進檔案。</p></div></div><div class="step code"><figure><a href="img/s04-1.jpg" target="_blank" rel="noopener"><img src="img/s04-1.jpg" width="1440" height="730" loading="lazy" alt="打開 Game 腳本。先做一個小類別，叫 SaveData，裡面放要存的東西。上面加 Serializable，意思是可以轉成文字。"></a></figure><div><b>3</b><p>打開 Game 腳本。先做一個小類別，叫 SaveData，裡面放要存的東西。上面加 Serializable，意思是可以轉成文字。</p></div></div><div class="step code"><figure><a href="img/s05-1.jpg" target="_blank" rel="noopener"><img src="img/s05-1.jpg" width="1440" height="730" loading="lazy" alt="再加檔案的位置。persistentDataPath，是 Unity 幫每個遊戲準備的資料夾，做成執行檔以後也能寫。"></a></figure><div><b>4</b><p>再加檔案的位置。persistentDataPath，是 Unity 幫每個遊戲準備的資料夾，做成執行檔以後也能寫。</p></div></div><div class="step code"><figure><a href="img/s06-1.jpg" target="_blank" rel="noopener"><img src="img/s06-1.jpg" width="1440" height="730" loading="lazy" alt="接著寫 SaveBest。如果這次比較快，就用 JsonUtility 轉成文字，寫進檔案。"></a></figure><div><b>5</b><p>接著寫 SaveBest。如果這次比較快，就用 JsonUtility 轉成文字，寫進檔案。</p><p>JSON 是一種純文字格式，用名字配上數值。以後想多存一個東西，在 SaveData 再加一行就好。</p></div></div><div class="step code"><figure><a href="img/s08-1.jpg" target="_blank" rel="noopener"><img src="img/s08-1.jpg" width="1440" height="730" loading="lazy" alt="過關的時候呼叫它。timeSinceLevelLoad，就是這一局玩了幾秒。"></a></figure><div><b>6</b><p>過關的時候呼叫它。timeSinceLevelLoad，就是這一局玩了幾秒。</p></div></div><div class="step code"><figure><a href="img/s09-1.jpg" target="_blank" rel="noopener"><img src="img/s09-1.jpg" width="1440" height="730" loading="lazy" alt="最後是讀檔。遊戲一開始，先檢查檔案在不在，有的話，才把最快紀錄讀進來。"></a></figure><div><b>7</b><p>最後是讀檔。遊戲一開始，先檢查檔案在不在，有的話，才把最快紀錄讀進來。</p></div></div><div class="step ed"><figure><a href="img/s10-1.jpg" target="_blank" rel="noopener"><img src="img/s10-1.jpg" width="1440" height="810" loading="lazy" alt="執行看看。第一次過關，下面的 Console 會寫，存檔完成。"></a><a href="img/s10-2.jpg" target="_blank" rel="noopener"><img src="img/s10-2.jpg" width="1440" height="810" loading="lazy" alt="執行看看。第一次過關，下面的 Console 會寫，存檔完成。"></a></figure><div><b>8</b><p>執行看看。第一次過關，下面的 Console 會寫，存檔完成。</p></div></div><div class="step ed"><figure><a href="img/s11-1.jpg" target="_blank" rel="noopener"><img src="img/s11-1.jpg" width="1440" height="810" loading="lazy" alt="停掉，再執行一次。它記得上一次的紀錄，代表讀檔成功。"></a></figure><div><b>9</b><p>停掉，再執行一次。它記得上一次的紀錄，代表讀檔成功。</p></div></div></section><section id="c11"><h2>敵人的狀態</h2><div class="step card"><figure><a href="img/s12-1.jpg" target="_blank" rel="noopener"><img src="img/s12-1.jpg" width="1440" height="730" loading="lazy" alt="現在的敵人只會一直追。我們給它三種狀態：巡邏、追人、回去。一次只會在一種狀態裡。"></a></figure><div><b>10</b><p>現在的敵人只會一直追。我們給它三種狀態：巡邏、追人、回去。一次只會在一種狀態裡。</p></div></div><div class="step code"><figure><a href="img/s13-1.jpg" target="_blank" rel="noopener"><img src="img/s13-1.jpg" width="1440" height="730" loading="lazy" alt="打開 Enemy 腳本。用 enum 列出三種狀態。enum 就是幫一組選項取名字，比寫 0、1、2 清楚很多。"></a></figure><div><b>11</b><p>打開 Enemy 腳本。用 enum 列出三種狀態。enum 就是幫一組選項取名字，比寫 0、1、2 清楚很多。</p><p class=note>圖上的檔名 EnemyState.cs 只是錄影時用的。你改的是原本的 Enemy.cs。</p></div></div><div class="step code"><figure><a href="img/s14-1.jpg" target="_blank" rel="noopener"><img src="img/s14-1.jpg" width="1440" height="730" loading="lazy" alt="再記下出發的位置，叫 home。"></a></figure><div><b>12</b><p>再記下出發的位置，叫 home。</p></div></div><div class="step code"><figure><a href="img/s15-1.jpg" target="_blank" rel="noopener"><img src="img/s15-1.jpg" width="1440" height="730" loading="lazy" alt="然後用 switch，看現在是哪一種狀態，就做哪一件事。巡邏的時候左右來回走，玩家靠近到 4 公尺，就改成追人。"></a></figure><div><b>13</b><p>然後用 switch，看現在是哪一種狀態，就做哪一件事。巡邏的時候左右來回走，玩家靠近到 4 公尺，就改成追人。</p></div></div><div class="step code"><figure><a href="img/s16-1.jpg" target="_blank" rel="noopener"><img src="img/s16-1.jpg" width="1440" height="730" loading="lazy" alt="追人的時候，目標是玩家。離開 6 公尺就放棄，走回家。到家以後，再繼續巡邏。"></a></figure><div><b>14</b><p>追人的時候，目標是玩家。離開 6 公尺就放棄，走回家。到家以後，再繼續巡邏。</p></div></div><div class="step code"><figure><a href="img/s17-1.jpg" target="_blank" rel="noopener"><img src="img/s17-1.jpg" width="1440" height="730" loading="lazy" alt="最後寫 Change，負責換狀態，順便換顏色。綠色巡邏，紅色追人，黃色回家，一看就知道它在想什麼。"></a></figure><div><b>15</b><p>最後寫 Change，負責換狀態，順便換顏色。綠色巡邏，紅色追人，黃色回家，一看就知道它在想什麼。</p></div></div><div class="step ed"><figure><a href="img/s18-1.jpg" target="_blank" rel="noopener"><img src="img/s18-1.jpg" width="1440" height="810" loading="lazy" alt="執行看看。我靠近，它變紅色追過來。我跑遠，它變黃色走回家，然後繼續巡邏。"></a><a href="img/s18-2.jpg" target="_blank" rel="noopener"><img src="img/s18-2.jpg" width="1440" height="810" loading="lazy" alt="執行看看。我靠近，它變紅色追過來。我跑遠，它變黃色走回家，然後繼續巡邏。"></a></figure><div><b>16</b><p>執行看看。我靠近，它變紅色追過來。我跑遠，它變黃色走回家，然後繼續巡邏。</p></div></div><div class="step card"><figure><a href="img/s19-1.jpg" target="_blank" rel="noopener"><img src="img/s19-1.jpg" width="1440" height="730" loading="lazy" alt="狀態很多的時候，還可以用行為樹，把決定畫成一棵樹。但是三、四種狀態，用 switch 就很夠了。"></a></figure><div><b>17</b><p>狀態很多的時候，還可以用行為樹，把決定畫成一棵樹。但是三、四種狀態，用 switch 就很夠了。</p></div></div></section><section id="c19"><h2>找出為什麼卡</h2><div class="step code"><figure><a href="img/s20-1.jpg" target="_blank" rel="noopener"><img src="img/s20-1.jpg" width="1440" height="730" loading="lazy" alt="第三個，找出遊戲為什麼卡。我故意加了一段很慢的程式，叫 Scan，每一格都檢查 200 萬個點。"></a></figure><div><b>18</b><p>第三個，找出遊戲為什麼卡。我故意加了一段很慢的程式，叫 Scan，每一格都檢查 200 萬個點。</p></div></div><div class="step ed"><figure><a href="img/s21-1.jpg" target="_blank" rel="noopener"><img src="img/s21-1.jpg" width="1440" height="810" loading="lazy" alt="你看，畫面一頓一頓的。可是如果不是自己寫的，要怎麼知道是哪一段害的？"></a><a href="img/s21-2.jpg" target="_blank" rel="noopener"><img src="img/s21-2.jpg" width="1440" height="810" loading="lazy" alt="你看，畫面一頓一頓的。可是如果不是自己寫的，要怎麼知道是哪一段害的？"></a></figure><div><b>19</b><p>你看，畫面一頓一頓的。可是如果不是自己寫的，要怎麼知道是哪一段害的？</p></div></div><div class="step card"><figure><a href="img/s22-1.jpg" target="_blank" rel="noopener"><img src="img/s22-1.jpg" width="1440" height="730" loading="lazy" alt="先記一個數字。要順，一秒要畫 60 格，所以一格只有大約 16 毫秒可以用。"></a></figure><div><b>20</b><p>先記一個數字。要順，一秒要畫 60 格，所以一格只有大約 16 毫秒可以用。</p></div></div><div class="step ed"><figure><a href="img/s23-1.jpg" target="_blank" rel="noopener"><img src="img/s23-1.jpg" width="1440" height="810" loading="lazy" alt="用 Profiler，效能分析器。從 Window 的 Analysis 打開它，再執行遊戲，它就會開始記錄。"></a><a href="img/s23-2.jpg" target="_blank" rel="noopener"><img src="img/s23-2.jpg" width="1440" height="810" loading="lazy" alt="用 Profiler，效能分析器。從 Window 的 Analysis 打開它，再執行遊戲，它就會開始記錄。"></a><a href="img/s23-3.jpg" target="_blank" rel="noopener"><img src="img/s23-3.jpg" width="1440" height="810" loading="lazy" alt="用 Profiler，效能分析器。從 Window 的 Analysis 打開它，再執行遊戲，它就會開始記錄。"></a></figure><div><b>21</b><p>用 Profiler，效能分析器。從 Window 的 Analysis 打開它，再執行遊戲，它就會開始記錄。</p></div></div><div class="step ed"><figure><a href="img/s24-1.jpg" target="_blank" rel="noopener"><img src="img/s24-1.jpg" width="1440" height="810" loading="lazy" alt="停下來看。上面的長條越高，那一格就越慢。點一格，下面會列出，這一格的時間花在哪裡。"></a><a href="img/s24-2.jpg" target="_blank" rel="noopener"><img src="img/s24-2.jpg" width="1440" height="810" loading="lazy" alt="停下來看。上面的長條越高，那一格就越慢。點一格，下面會列出，這一格的時間花在哪裡。"></a></figure><div><b>22</b><p>停下來看。上面的長條越高，那一格就越慢。點一格，下面會列出，這一格的時間花在哪裡。</p></div></div><div class="step ed"><figure><a href="img/s25-1.jpg" target="_blank" rel="noopener"><img src="img/s25-1.jpg" width="1440" height="810" loading="lazy" alt="最長的這一條，就是 Enemy 的 Update。光是它一個，就遠遠超過 16 毫秒，兇手找到了。"></a></figure><div><b>23</b><p>最長的這一條，就是 Enemy 的 Update。光是它一個，就遠遠超過 16 毫秒，兇手找到了。</p></div></div><div class="step code"><figure><a href="img/s26-1.jpg" target="_blank" rel="noopener"><img src="img/s26-1.jpg" width="1440" height="730" loading="lazy" alt="怎麼修？先問自己，真的需要每一格都做嗎？我們根本沒有用到它，把它刪掉。"></a></figure><div><b>24</b><p>怎麼修？先問自己，真的需要每一格都做嗎？我們根本沒有用到它，把它刪掉。</p></div></div><div class="step ed"><figure><a href="img/s27-1.jpg" target="_blank" rel="noopener"><img src="img/s27-1.jpg" width="1440" height="810" loading="lazy" alt="再執行一次，順了，上面的圖也變平了。記得，先量，再改，改完再量一次，不要用猜的。"></a><a href="img/s27-2.jpg" target="_blank" rel="noopener"><img src="img/s27-2.jpg" width="1440" height="810" loading="lazy" alt="再執行一次，順了，上面的圖也變平了。記得，先量，再改，改完再量一次，不要用猜的。"></a><a href="img/s27-3.jpg" target="_blank" rel="noopener"><img src="img/s27-3.jpg" width="1440" height="810" loading="lazy" alt="再執行一次，順了，上面的圖也變平了。記得，先量，再改，改完再量一次，不要用猜的。"></a></figure><div><b>25</b><p>再執行一次，順了，上面的圖也變平了。記得，先量，再改，改完再量一次，不要用猜的。</p></div></div></section><section id="c27"><h2>溶解的材質</h2><div class="step card"><figure><a href="img/s28-1.jpg" target="_blank" rel="noopener"><img src="img/s28-1.jpg" width="1440" height="730" loading="lazy" alt="最後是著色器，Shader，就是決定每一個點要畫成什麼顏色的小程式，由顯示卡來跑。"></a></figure><div><b>26</b><p>最後是著色器，Shader，就是決定每一個點要畫成什麼顏色的小程式，由顯示卡來跑。</p></div></div><div class="step ed"><figure><a href="img/s29-1.jpg" target="_blank" rel="noopener"><img src="img/s29-1.jpg" width="1440" height="810" loading="lazy" alt="Unity 可以用 Shader Graph，拉線就能做，不用寫程式。我先建好一個，叫 Dissolve，點兩下打開。"></a><a href="img/s29-2.jpg" target="_blank" rel="noopener"><img src="img/s29-2.jpg" width="1440" height="810" loading="lazy" alt="Unity 可以用 Shader Graph，拉線就能做，不用寫程式。我先建好一個，叫 Dissolve，點兩下打開。"></a></figure><div><b>27</b><p>Unity 可以用 Shader Graph，拉線就能做，不用寫程式。我先建好一個，叫 Dissolve，點兩下打開。</p></div></div><div class="step ed"><figure><a href="img/s30-1.jpg" target="_blank" rel="noopener"><img src="img/s30-1.jpg" width="1440" height="810" loading="lazy" alt="左邊這塊叫 Blackboard，放可以調的數字。我加了 Amount，代表溶掉多少，0 是完整，1 是全部溶掉。"></a></figure><div><b>28</b><p>左邊這塊叫 Blackboard，放可以調的數字。我加了 Amount，代表溶掉多少，0 是完整，1 是全部溶掉。</p></div></div><div class="step ed"><figure><a href="img/s31-1.jpg" target="_blank" rel="noopener"><img src="img/s31-1.jpg" width="1440" height="810" loading="lazy" alt="按空白鍵，加一個 Simple Noise，雜訊，就是一張有深有淺的隨機圖。把它接到 Alpha。"></a></figure><div><b>29</b><p>按空白鍵，加一個 Simple Noise，雜訊，就是一張有深有淺的隨機圖。把它接到 Alpha。</p></div></div><div class="step ed"><figure><a href="img/s32-1.jpg" target="_blank" rel="noopener"><img src="img/s32-1.jpg" width="1440" height="810" loading="lazy" alt="再把 Amount 接到 Alpha Clip Threshold，門檻。雜訊比門檻小的地方，就不畫，看起來像被燒掉一個洞。"></a></figure><div><b>30</b><p>再把 Amount 接到 Alpha Clip Threshold，門檻。雜訊比門檻小的地方，就不畫，看起來像被燒掉一個洞。</p></div></div><div class="step ed"><figure><a href="img/s33-1.jpg" target="_blank" rel="noopener"><img src="img/s33-1.jpg" width="1440" height="810" loading="lazy" alt="邊緣要發光。用 Step 比一次大小，挑出快要燒到的地方，乘上亮橘色，接到 Emission。最後按 Save Asset。"></a></figure><div><b>31</b><p>邊緣要發光。用 Step 比一次大小，挑出快要燒到的地方，乘上亮橘色，接到 Emission。最後按 Save Asset。</p><p class=note>Save Asset 是視窗左上角的存檔圖示。</p></div></div><div class="step ed"><figure><a href="img/s34-1.jpg" target="_blank" rel="noopener"><img src="img/s34-1.jpg" width="1440" height="810" loading="lazy" alt="用這個著色器做一個材質，拖到 Coin 這個 Prefab 上面。"></a><a href="img/s34-2.jpg" target="_blank" rel="noopener"><img src="img/s34-2.jpg" width="1440" height="810" loading="lazy" alt="用這個著色器做一個材質，拖到 Coin 這個 Prefab 上面。"></a><a href="img/s34-3.jpg" target="_blank" rel="noopener"><img src="img/s34-3.jpg" width="1440" height="810" loading="lazy" alt="用這個著色器做一個材質，拖到 Coin 這個 Prefab 上面。"></a></figure><div><b>32</b><p>用這個著色器做一個材質，拖到 Coin 這個 Prefab 上面。</p></div></div><div class="step code"><figure><a href="img/s35-1.jpg" target="_blank" rel="noopener"><img src="img/s35-1.jpg" width="1440" height="730" loading="lazy" alt="最後改 Coin 腳本。撿到以後，不要馬上刪掉。先關掉碰撞，再開始跑 Dissolve。"></a></figure><div><b>33</b><p>最後改 Coin 腳本。撿到以後，不要馬上刪掉。先關掉碰撞，再開始跑 Dissolve。</p></div></div><div class="step code"><figure><a href="img/s36-1.jpg" target="_blank" rel="noopener"><img src="img/s36-1.jpg" width="1440" height="730" loading="lazy" alt="這種寫法叫協程，Coroutine，可以把一件事分成很多格慢慢做。花 0.8 秒，把 Amount 從 0 變成 1，再刪掉方塊。"></a></figure><div><b>34</b><p>這種寫法叫協程，Coroutine，可以把一件事分成很多格慢慢做。花 0.8 秒，把 Amount 從 0 變成 1，再刪掉方塊。</p></div></div><div class="step ed"><figure><a href="img/s37-1.jpg" target="_blank" rel="noopener"><img src="img/s37-1.jpg" width="1440" height="810" loading="lazy" alt="存檔，執行。方塊會燒掉一樣慢慢消失，比突然不見好看很多。"></a></figure><div><b>35</b><p>存檔，執行。方塊會燒掉一樣慢慢消失，比突然不見好看很多。</p></div></div></section><section id="c37"><h2>收尾</h2><div class="step card"><figure><a href="img/s38-1.jpg" target="_blank" rel="noopener"><img src="img/s38-1.jpg" width="1440" height="730" loading="lazy" alt="複習一下。存檔寫進 persistentDataPath，敵人用 enum 加 switch，卡了先用 Profiler 量，材質用 Shader Graph 拉線。"></a></figure><div><b>36</b><p>複習一下。存檔寫進 persistentDataPath，敵人用 enum 加 switch，卡了先用 Profiler 量，材質用 Shader Graph 拉線。</p></div></div><div class="step card"><figure><a href="img/s39-1.jpg" target="_blank" rel="noopener"><img src="img/s39-1.jpg" width="1440" height="730" loading="lazy" alt="回家可以多存一個過關次數，或是幫敵人加第四種狀態，例如停下來休息。"></a></figure><div><b>37</b><p>回家可以多存一個過關次數，或是幫敵人加第四種狀態，例如停下來休息。</p></div></div></section>
+<section id="code"><h2>完整程式</h2><p>做完以後會長這樣。卡住的時候可以拿來對照。</p><h3>Game.cs</h3><p>掛在 Game 上：算時間，存檔和讀檔。</p><div class="code"><button type="button" id="copy0">複製</button><pre><code>using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+[Serializable]
+public class SaveData
+{
+    public float best = 999;
+}
+
+public class Game : MonoBehaviour
+{
+    [SerializeField] GameObject coinPrefab;
+    [SerializeField] Vector3[] spots;
+    int score = 0;
+    SaveData save = new SaveData();
+    string SavePath =&gt; Application.persistentDataPath + &quot;/save.json&quot;;
+
+    void OnEnable()  { Coin.Collected += AddScore; }
+    void OnDisable() { Coin.Collected -= AddScore; }
+
+    void Start()
+    {
+        if (File.Exists(SavePath))
+        {
+            save = JsonUtility.FromJson&lt;SaveData&gt;(File.ReadAllText(SavePath));
+            Debug.Log(&quot;最快紀錄：&quot; + save.best);
+        }
+
+        for (int i = 0; i &lt; spots.Length; i++)
+        {
+            Instantiate(coinPrefab, spots[i], Quaternion.identity);
+        }
+    }
+
+    void Update()
+    {
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    void AddScore()
+    {
+        score = score + 1;
+        Debug.Log(&quot;分數：&quot; + score);
+        if (score == spots.Length)
+        {
+            Debug.Log(&quot;過關！&quot;);
+            SaveBest(Time.timeSinceLevelLoad);
+        }
+    }
+
+    void SaveBest(float time)
+    {
+        if (time &lt; save.best)
+        {
+            save.best = time;
+            File.WriteAllText(SavePath, JsonUtility.ToJson(save));
+            Debug.Log(&quot;存檔完成：&quot; + time);
+        }
+    }
+}</code></pre></div><h3>Enemy.cs</h3><p>掛在 Enemy 上：巡邏、追人、回家三種狀態。</p><div class="code"><button type="button" id="copy1">複製</button><pre><code>using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.SceneManagement;
+
+enum State { Patrol, Chase, Back }
+
+public class Enemy : MonoBehaviour
+{
+    NavMeshAgent agent;
+    Transform player;
+    State state = State.Patrol;
+    Vector3 home;
+
+    void Start()
+    {
+        agent = GetComponent&lt;NavMeshAgent&gt;();
+        player = GameObject.FindWithTag(&quot;Player&quot;).transform;
+        home = transform.position;
+        Change(State.Patrol, Color.green);
+    }
+
+    void Update()
+    {
+        float far = Vector3.Distance(transform.position, player.position);
+
+        switch (state)
+        {
+            case State.Patrol:
+                agent.SetDestination(home + Vector3.right * Mathf.PingPong(Time.time * 2, 4));
+                if (far &lt; 4) Change(State.Chase, Color.red);
+                break;
+            case State.Chase:
+                agent.SetDestination(player.position);
+                if (far &gt; 6) Change(State.Back, Color.yellow);
+                break;
+            case State.Back:
+                agent.SetDestination(home);
+                if (Vector3.Distance(transform.position, home) &lt; 1) Change(State.Patrol, Color.green);
+                break;
+        }
+
+        if (Vector3.Distance(transform.position, player.position) &lt; 1.2f)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    void Change(State next, Color color)
+    {
+        state = next;
+        GetComponent&lt;Renderer&gt;().material.color = color;
+    }
+}</code></pre></div><h3>Coin.cs</h3><p>掛在 Coin 上：被撿走時慢慢溶解。</p><div class="code"><button type="button" id="copy2">複製</button><pre><code>using System;
+using System.Collections;
+using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    public static event Action Collected;
+    [SerializeField] GameObject pickup;
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag(&quot;Player&quot;))
+        {
+            Collected?.Invoke();
+            Instantiate(pickup, transform.position, pickup.transform.rotation);
+            GetComponent&lt;Collider&gt;().enabled = false;
+            StartCoroutine(Dissolve());
+        }
+    }
+
+    IEnumerator Dissolve()
+    {
+        Material material = GetComponent&lt;Renderer&gt;().material;
+        for (float t = 0; t &lt; 0.8f; t += Time.deltaTime)
+        {
+            material.SetFloat(&quot;_Amount&quot;, t / 0.8f);
+            yield return null;
+        }
+        Destroy(gameObject);
+    }
+}</code></pre></div></section>
+</main>
+<script>
+{
+document.querySelectorAll('.code button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='複製好了'}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl＋C'}setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>

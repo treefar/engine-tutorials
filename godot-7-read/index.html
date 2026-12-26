@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godot 進階第三集圖文版：用資料檔決定方塊的分數</title>
+<meta name="description" content="Godot 4.8 圖文教學頁，主題是用資料檔決定方塊的分數。照順序一步一張圖、一句說明，最後附完整程式和複製按鈕，不用看影片也能照著做。深色頁面。">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1c212a;--ink:#f2f4f7;--dim:#a9b3c1;--line:#333b48;--ac:#478cbf;--hi:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 64px}
+header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;margin-bottom:28px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:52px 0 18px}
+h3{font-size:20px;margin:28px 0 4px}
+p{margin:0 0 10px;text-wrap:pretty}
+header p,.note,#code>p{color:var(--dim)}
+a{color:var(--hi)}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+figure{margin:0;display:grid;gap:8px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:44px}
+nav a:hover{border-color:var(--ac)}
+.step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;margin-bottom:28px;align-items:start}
+.step b{color:var(--hi);font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.code{position:relative}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;tab-size:4;font:15px/1.6 Consolas,"Cascadia Mono",monospace}
+.code button{position:absolute;top:10px;right:10px;font:inherit;font-size:15px;min-height:44px;padding:6px 16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.code button:hover{border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:760px){header,.step{grid-template-columns:minmax(0,1fr);gap:12px}header figure,.step>div{order:-1}.step p{margin-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../#godot">← 回學習指引</a></p>
+<header>
+<div><h1>用資料檔決定方塊的分數</h1><p>Godot 4.8，適合看過進階第一集的同學。照著圖一步一步做，不看影片也可以。點圖會放大。</p><p>學完會做：把分數和顏色從程式搬到資料檔、做出會扣分的紅色方塊、不改程式就能調整規則。</p><p><a href="../godot-7/">想看影片版，點這裡</a></p></div>
+<figure><img src="img/cover.jpg" width="1440" height="810" alt="完成的樣子"></figure>
+</header>
+<nav aria-label="章節"><a href="#c1">開場</a><a href="#c4">做一張空白的資料卡</a><a href="#c9">填三張卡片</a><a href="#c15">讓方塊看卡片做事</a><a href="#c18">把卡片發給方塊</a><a href="#c26">不改程式，只改資料</a><a href="#c30">收尾</a><a href="#code">完整程式</a></nav>
+<section id="c1"><h2>開場</h2><div class="step game"><figure><video src="clip/s02.mp4" poster="img/s02.jpg" muted loop playsinline controls preload="none" aria-label="做完會像這樣。黃色一分，藍色三分，紅色會扣兩分，要小心閃開。"></video></figure><div><b>1</b><p>做完會像這樣。黃色一分，藍色三分，紅色會扣兩分，要小心閃開。</p></div></div><div class="step ed"><figure><a href="img/s03-1.jpg" target="_blank" rel="noopener"><img src="img/s03-1.jpg" width="1440" height="810" loading="lazy" alt="我們從進階第一集的成品接著做。現在每個方塊都一樣，撿到就加一分。"></a><a href="img/s03-2.jpg" target="_blank" rel="noopener"><img src="img/s03-2.jpg" width="1440" height="810" loading="lazy" alt="我們從進階第一集的成品接著做。現在每個方塊都一樣，撿到就加一分。"></a></figure><div><b>2</b><p>我們從進階第一集的成品接著做。現在每個方塊都一樣，撿到就加一分。</p></div></div><div class="step card"><figure><a href="img/s04-1.jpg" target="_blank" rel="noopener"><img src="img/s04-1.jpg" width="1440" height="730" loading="lazy" alt="如果把分數寫在程式裡，每調一次，就要改一次程式。負責企劃的同學，也不敢自己動。"></a></figure><div><b>3</b><p>如果把分數寫在程式裡，每調一次，就要改一次程式。負責企劃的同學，也不敢自己動。</p></div></div></section><section id="c4"><h2>做一張空白的資料卡</h2><div class="step card"><figure><a href="img/s05-1.jpg" target="_blank" rel="noopener"><img src="img/s05-1.jpg" width="1440" height="730" loading="lazy" alt="所以我們把數字搬出來，放進資料檔。Godot 裡面叫 Resource，可以把它想成一張資料卡。"></a></figure><div><b>4</b><p>所以我們把數字搬出來，放進資料檔。Godot 裡面叫 Resource，可以把它想成一張資料卡。</p></div></div><div class="step ed"><figure><a href="img/s06-1.jpg" target="_blank" rel="noopener"><img src="img/s06-1.jpg" width="1440" height="810" loading="lazy" alt="先決定卡片上有哪些欄位。在 coin 資料夾按右鍵，新增一支腳本，叫 coin_data。"></a><a href="img/s06-2.jpg" target="_blank" rel="noopener"><img src="img/s06-2.jpg" width="1440" height="810" loading="lazy" alt="先決定卡片上有哪些欄位。在 coin 資料夾按右鍵，新增一支腳本，叫 coin_data。"></a><a href="img/s06-3.jpg" target="_blank" rel="noopener"><img src="img/s06-3.jpg" width="1440" height="810" loading="lazy" alt="先決定卡片上有哪些欄位。在 coin 資料夾按右鍵，新增一支腳本，叫 coin_data。"></a></figure><div><b>5</b><p>先決定卡片上有哪些欄位。在 coin 資料夾按右鍵，新增一支腳本，叫 coin_data。</p></div></div><div class="step ed"><figure><a href="img/s07-1.jpg" target="_blank" rel="noopener"><img src="img/s07-1.jpg" width="1440" height="810" loading="lazy" alt="注意第一行，要繼承 Resource，不是平常的 Node。因為它只放資料，不會出現在場景裡。"></a><a href="img/s07-2.jpg" target="_blank" rel="noopener"><img src="img/s07-2.jpg" width="1440" height="810" loading="lazy" alt="注意第一行，要繼承 Resource，不是平常的 Node。因為它只放資料，不會出現在場景裡。"></a><a href="img/s07-3.jpg" target="_blank" rel="noopener"><img src="img/s07-3.jpg" width="1440" height="810" loading="lazy" alt="注意第一行，要繼承 Resource，不是平常的 Node。因為它只放資料，不會出現在場景裡。"></a></figure><div><b>6</b><p>注意第一行，要繼承 Resource，不是平常的 Node。因為它只放資料，不會出現在場景裡。</p></div></div><div class="step ed"><figure><a href="img/s08-1.jpg" target="_blank" rel="noopener"><img src="img/s08-1.jpg" width="1440" height="810" loading="lazy" alt="上面加一行 class_name，叫 CoinData。有了名字，Godot 才認得這種卡片。"></a></figure><div><b>7</b><p>上面加一行 class_name，叫 CoinData。有了名字，Godot 才認得這種卡片。</p></div></div><div class="step ed"><figure><a href="img/s09-1.jpg" target="_blank" rel="noopener"><img src="img/s09-1.jpg" width="1440" height="810" loading="lazy" alt="再寫兩個欄位，顏色和分數。一樣用 @export，才能在右邊直接改。"></a></figure><div><b>8</b><p>再寫兩個欄位，顏色和分數。一樣用 @export，才能在右邊直接改。</p></div></div></section><section id="c9"><h2>填三張卡片</h2><div class="step ed"><figure><a href="img/s10-1.jpg" target="_blank" rel="noopener"><img src="img/s10-1.jpg" width="1440" height="810" loading="lazy" alt="現在來填卡片。一樣按右鍵，這次新增 Resource，搜尋 CoinData，檔名叫 gold。"></a><a href="img/s10-2.jpg" target="_blank" rel="noopener"><img src="img/s10-2.jpg" width="1440" height="810" loading="lazy" alt="現在來填卡片。一樣按右鍵，這次新增 Resource，搜尋 CoinData，檔名叫 gold。"></a><a href="img/s10-3.jpg" target="_blank" rel="noopener"><img src="img/s10-3.jpg" width="1440" height="810" loading="lazy" alt="現在來填卡片。一樣按右鍵，這次新增 Resource，搜尋 CoinData，檔名叫 gold。"></a></figure><div><b>9</b><p>現在來填卡片。一樣按右鍵，這次新增 Resource，搜尋 CoinData，檔名叫 gold。</p></div></div><div class="step ed"><figure><a href="img/s11-1.jpg" target="_blank" rel="noopener"><img src="img/s11-1.jpg" width="1440" height="810" loading="lazy" alt="點開 gold，右邊就是剛剛寫的兩個欄位。黃色、一分，剛好就是預設值，不用改。"></a></figure><div><b>10</b><p>點開 gold，右邊就是剛剛寫的兩個欄位。黃色、一分，剛好就是預設值，不用改。</p></div></div><div class="step ed"><figure><a href="img/s12-1.jpg" target="_blank" rel="noopener"><img src="img/s12-1.jpg" width="1440" height="810" loading="lazy" alt="第二張用複製的。在 gold 按右鍵，選 Duplicate，改名叫 blue。"></a><a href="img/s12-2.jpg" target="_blank" rel="noopener"><img src="img/s12-2.jpg" width="1440" height="810" loading="lazy" alt="第二張用複製的。在 gold 按右鍵，選 Duplicate，改名叫 blue。"></a><a href="img/s12-3.jpg" target="_blank" rel="noopener"><img src="img/s12-3.jpg" width="1440" height="810" loading="lazy" alt="第二張用複製的。在 gold 按右鍵，選 Duplicate，改名叫 blue。"></a></figure><div><b>11</b><p>第二張用複製的。在 gold 按右鍵，選 Duplicate，改名叫 blue。</p></div></div><div class="step ed"><figure><a href="img/s12b-1.jpg" target="_blank" rel="noopener"><img src="img/s12b-1.jpg" width="1440" height="810" loading="lazy" alt="點開 blue，按一下顏色，在 Hex 那一格貼上藍色的代碼，再把分數改成 3，存檔。"></a><a href="img/s12b-2.jpg" target="_blank" rel="noopener"><img src="img/s12b-2.jpg" width="1440" height="810" loading="lazy" alt="點開 blue，按一下顏色，在 Hex 那一格貼上藍色的代碼，再把分數改成 3，存檔。"></a><a href="img/s12b-3.jpg" target="_blank" rel="noopener"><img src="img/s12b-3.jpg" width="1440" height="810" loading="lazy" alt="點開 blue，按一下顏色，在 Hex 那一格貼上藍色的代碼，再把分數改成 3，存檔。"></a></figure><div><b>12</b><p>點開 blue，按一下顏色，在 Hex 那一格貼上藍色的代碼，再把分數改成 3，存檔。</p><p class=note>影片用的藍色代碼是 2673f2。</p></div></div><div class="step ed"><figure><a href="img/s13-1.jpg" target="_blank" rel="noopener"><img src="img/s13-1.jpg" width="1440" height="810" loading="lazy" alt="第三張也一樣，用 gold 再複製一次，這次叫 red。"></a><a href="img/s13-2.jpg" target="_blank" rel="noopener"><img src="img/s13-2.jpg" width="1440" height="810" loading="lazy" alt="第三張也一樣，用 gold 再複製一次，這次叫 red。"></a><a href="img/s13-3.jpg" target="_blank" rel="noopener"><img src="img/s13-3.jpg" width="1440" height="810" loading="lazy" alt="第三張也一樣，用 gold 再複製一次，這次叫 red。"></a></figure><div><b>13</b><p>第三張也一樣，用 gold 再複製一次，這次叫 red。</p></div></div><div class="step ed"><figure><a href="img/s13b-1.jpg" target="_blank" rel="noopener"><img src="img/s13b-1.jpg" width="1440" height="810" loading="lazy" alt="顏色改成紅色，分數填負 2。扣分就是加上一個負的數字，不用另外寫。"></a><a href="img/s13b-2.jpg" target="_blank" rel="noopener"><img src="img/s13b-2.jpg" width="1440" height="810" loading="lazy" alt="顏色改成紅色，分數填負 2。扣分就是加上一個負的數字，不用另外寫。"></a><a href="img/s13b-3.jpg" target="_blank" rel="noopener"><img src="img/s13b-3.jpg" width="1440" height="810" loading="lazy" alt="顏色改成紅色，分數填負 2。扣分就是加上一個負的數字，不用另外寫。"></a></figure><div><b>14</b><p>顏色改成紅色，分數填負 2。扣分就是加上一個負的數字，不用另外寫。</p><p class=note>影片用的紅色代碼是 e6261f。</p></div></div></section><section id="c15"><h2>讓方塊看卡片做事</h2><div class="step ed"><figure><a href="img/s14-1.jpg" target="_blank" rel="noopener"><img src="img/s14-1.jpg" width="1440" height="810" loading="lazy" alt="打開 coin 的腳本，加一個 data，型別是 CoinData。意思是，每個方塊手上拿一張卡片。"></a></figure><div><b>15</b><p>打開 coin 的腳本，加一個 data，型別是 CoinData。意思是，每個方塊手上拿一張卡片。</p></div></div><div class="step ed"><figure><a href="img/s15-1.jpg" target="_blank" rel="noopener"><img src="img/s15-1.jpg" width="1440" height="810" loading="lazy" alt="遊戲開始的時候，做一份新的材質，塗上卡片寫的顏色，再蓋到方塊上。"></a></figure><div><b>16</b><p>遊戲開始的時候，做一份新的材質，塗上卡片寫的顏色，再蓋到方塊上。</p></div></div><div class="step ed"><figure><a href="img/s16-1.jpg" target="_blank" rel="noopener"><img src="img/s16-1.jpg" width="1440" height="810" loading="lazy" alt="原本的訊號只說「我被撿走了」。現在加一個 points，順便把卡片上的分數，一起告訴別人。"></a></figure><div><b>17</b><p>原本的訊號只說「我被撿走了」。現在加一個 points，順便把卡片上的分數，一起告訴別人。</p></div></div></section><section id="c18"><h2>把卡片發給方塊</h2><div class="step ed"><figure><a href="img/s17-1.jpg" target="_blank" rel="noopener"><img src="img/s17-1.jpg" width="1440" height="810" loading="lazy" alt="再打開 main 的腳本，加一個 kinds，用來放很多張卡片。數量改成 9，再加一個過關分數，8 分。"></a></figure><div><b>18</b><p>再打開 main 的腳本，加一個 kinds，用來放很多張卡片。數量改成 9，再加一個過關分數，8 分。</p></div></div><div class="step ed"><figure><a href="img/s18-1.jpg" target="_blank" rel="noopener"><img src="img/s18-1.jpg" width="1440" height="810" loading="lazy" alt="產生方塊的時候，照順序發卡片。這個百分比符號是取餘數，發完第三張，就回到第一張。"></a></figure><div><b>19</b><p>產生方塊的時候，照順序發卡片。這個百分比符號是取餘數，發完第三張，就回到第一張。</p></div></div><div class="step ed"><figure><a href="img/s19-1.jpg" target="_blank" rel="noopener"><img src="img/s19-1.jpg" width="1440" height="810" loading="lazy" alt="加分的地方，把加 1 改成加 points。"></a></figure><div><b>20</b><p>加分的地方，把加 1 改成加 points。</p><p class=note>圖上只看得到檔案的上半部。往下捲到 add_score，把那一行改成 score += points。</p></div></div><div class="step ed"><figure><a href="img/s20-1.jpg" target="_blank" rel="noopener"><img src="img/s20-1.jpg" width="1440" height="810" loading="lazy" alt="過關條件也要改成大於等於。因為分數一次會跳三分，可能從 7 直接跳到 10，用等於會錯過。"></a></figure><div><b>21</b><p>過關條件也要改成大於等於。因為分數一次會跳三分，可能從 7 直接跳到 10，用等於會錯過。</p><p class=note>同一個函式再往下一點，改成 if score >= goal:。整份程式在本頁最下面。</p></div></div><div class="step ed"><figure><a href="img/s21-1.jpg" target="_blank" rel="noopener"><img src="img/s21-1.jpg" width="1440" height="810" loading="lazy" alt="存檔，回到場景，選 Main。把三張卡片一起選起來，拖到右邊的 Kinds。"></a><a href="img/s21-2.jpg" target="_blank" rel="noopener"><img src="img/s21-2.jpg" width="1440" height="810" loading="lazy" alt="存檔，回到場景，選 Main。把三張卡片一起選起來，拖到右邊的 Kinds。"></a><a href="img/s21-3.jpg" target="_blank" rel="noopener"><img src="img/s21-3.jpg" width="1440" height="810" loading="lazy" alt="存檔，回到場景，選 Main。把三張卡片一起選起來，拖到右邊的 Kinds。"></a></figure><div><b>22</b><p>存檔，回到場景，選 Main。把三張卡片一起選起來，拖到右邊的 Kinds。</p></div></div><div class="step game"><figure><video src="clip/s22.mp4" poster="img/s22.jpg" muted loop playsinline controls preload="none" aria-label="執行看看。三種顏色都出來了，每次撿的時候，都是照自己的卡片算分。"></video></figure><div><b>23</b><p>執行看看。三種顏色都出來了，每次撿的時候，都是照自己的卡片算分。</p></div></div><div class="step ed"><figure><a href="img/s22b-1.jpg" target="_blank" rel="noopener"><img src="img/s22b-1.jpg" width="1440" height="810" loading="lazy" alt="看下面的 Output。撿到藍色，一次跳三分。碰到紅色，分數就往下掉。"></a></figure><div><b>24</b><p>看下面的 Output。撿到藍色，一次跳三分。碰到紅色，分數就往下掉。</p></div></div><div class="step ed"><figure><a href="img/s22c-1.jpg" target="_blank" rel="noopener"><img src="img/s22c-1.jpg" width="1440" height="810" loading="lazy" alt="再繼續撿，分數到 8 分以上，就會印出過關。"></a></figure><div><b>25</b><p>再繼續撿，分數到 8 分以上，就會印出過關。</p></div></div></section><section id="c26"><h2>不改程式，只改資料</h2><div class="step ed"><figure><a href="img/s23-1.jpg" target="_blank" rel="noopener"><img src="img/s23-1.jpg" width="1440" height="810" loading="lazy" alt="重點來了。覺得藍色太弱？點開 blue，把 3 改成 5，存檔。程式一行都沒有動。"></a><a href="img/s23-2.jpg" target="_blank" rel="noopener"><img src="img/s23-2.jpg" width="1440" height="810" loading="lazy" alt="重點來了。覺得藍色太弱？點開 blue，把 3 改成 5，存檔。程式一行都沒有動。"></a></figure><div><b>26</b><p>重點來了。覺得藍色太弱？點開 blue，把 3 改成 5，存檔。程式一行都沒有動。</p></div></div><div class="step ed"><figure><a href="img/s24-1.jpg" target="_blank" rel="noopener"><img src="img/s24-1.jpg" width="1440" height="810" loading="lazy" alt="再執行一次，看下面的 Output。撿到藍色，現在一次就加 5 分了。"></a></figure><div><b>27</b><p>再執行一次，看下面的 Output。撿到藍色，現在一次就加 5 分了。</p></div></div><div class="step card"><figure><a href="img/s25-1.jpg" target="_blank" rel="noopener"><img src="img/s25-1.jpg" width="1440" height="730" loading="lazy" alt="有一件事要記得。三個藍色方塊，看的是同一張卡片。改這張卡片，三個會一起變。"></a></figure><div><b>28</b><p>有一件事要記得。三個藍色方塊，看的是同一張卡片。改這張卡片，三個會一起變。</p><p>所以卡片只拿來看。每個方塊自己會變的東西，例如剩下多少血，要放在方塊自己身上。</p></div></div></section><section id="c30"><h2>收尾</h2><div class="step card"><figure><a href="img/s27-1.jpg" target="_blank" rel="noopener"><img src="img/s27-1.jpg" width="1440" height="730" loading="lazy" alt="兩個常見狀況。找不到 CoinData，檢查有沒有寫 class_name，還有存檔了沒。"></a></figure><div><b>29</b><p>兩個常見狀況。找不到 CoinData，檢查有沒有寫 class_name，還有存檔了沒。</p><p>一執行就停住，說 data 是空的，檢查 Kinds 裡面，有沒有放進三張卡片。</p></div></div><div class="step card"><figure><a href="img/s29-1.jpg" target="_blank" rel="noopener"><img src="img/s29-1.jpg" width="1440" height="730" loading="lazy" alt="複習一下。會一直調整的數字放資料檔，程式只負責照著做。"></a></figure><div><b>30</b><p>複習一下。會一直調整的數字放資料檔，程式只負責照著做。</p></div></div><div class="step card"><figure><a href="img/s30-1.jpg" target="_blank" rel="noopener"><img src="img/s30-1.jpg" width="1440" height="730" loading="lazy" alt="回家練習：複製一張新卡片，做出紫色、十分的稀有方塊。你會發現，程式真的不用改。"></a></figure><div><b>31</b><p>回家練習：複製一張新卡片，做出紫色、十分的稀有方塊。你會發現，程式真的不用改。</p></div></div></section>
+<section id="code"><h2>完整程式</h2><p>做完以後會長這樣。卡住的時候可以拿來對照。</p><h3>coin_data.gd</h3><p>資料卡片：一種方塊的顏色和分數。</p><div class="code"><button type="button" id="copy0">複製</button><pre><code>class_name CoinData
+extends Resource
+
+@export var color = Color.GOLD
+@export var points = 1</code></pre></div><h3>coin.gd</h3><p>掛在 Coin 上：照卡片換顏色，被撿走時送出分數。</p><div class="code"><button type="button" id="copy1">複製</button><pre><code>extends MeshInstance3D
+
+signal collected(points)
+
+
+@export var data: CoinData
+
+func _ready():
+	var paint = StandardMaterial3D.new()
+	paint.albedo_color = data.color
+	material_override = paint
+
+func _on_area_3d_body_entered(body: Node3D) -&gt; void:
+	if body is CharacterBody3D:
+		collected.emit(data.points)
+		queue_free()</code></pre></div><h3>main.gd</h3><p>掛在 Main 上：發卡片給每個方塊、算分數。</p><div class="code"><button type="button" id="copy2">複製</button><pre><code>extends Node3D
+
+const COIN = preload(&quot;res://coin/coin.tscn&quot;)
+
+@export var kinds: Array[CoinData]
+@export var count = 9
+@export var goal = 8
+
+var score = 0
+
+func _ready():
+	for i in count:
+		var coin = COIN.instantiate()
+		coin.data = kinds[i % kinds.size()]
+		coin.position = Vector3(randf_range(-5, 5), 0.4, randf_range(-5, 5))
+		coin.collected.connect(add_score)
+		add_child(coin)
+
+func add_score(points):
+	score += points
+	print(&quot;分數：&quot;, score)
+	if score &gt;= goal:
+		print(&quot;過關！&quot;)
+
+func _unhandled_input(event):
+	if event.is_action_pressed(&quot;ui_accept&quot;):
+		get_tree().reload_current_scene()</code></pre></div></section>
+</main>
+<script>
+{
+document.querySelectorAll('.code button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='複製好了'}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl＋C'}setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>
