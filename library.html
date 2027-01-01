@@ -28,6 +28,7 @@ li a:hover span,li a:focus-visible span{text-decoration:underline}
 .bar input{flex:1 1 260px;font:inherit;color:inherit;background:var(--field);border:2px solid var(--line);border-radius:6px;padding:9px 14px;min-height:46px}
 button,select{font:inherit;color:inherit;background:var(--field);border:2px solid var(--line);border-radius:6px;padding:8px 14px;min-height:46px;cursor:pointer}
 button[aria-pressed=true]{background:var(--pick);color:var(--bg);border-color:var(--pick)}
+button:disabled,button[disabled]{opacity:.45;cursor:not-allowed}
 #n{font-size:15px;color:var(--dim);margin:10px 0}
 article{border-top:1px solid var(--line);padding:14px 0}
 article h3{margin:0;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
@@ -68,7 +69,7 @@ button,select,li img,.wait,.bar input{border-radius:0!important;border-width:1px
 <div class="bar"><input id="q" type="search" placeholder="搜尋標題或重點，例如：碰撞、材質、存檔" aria-label="搜尋"><select id="kind" aria-label="種類"></select><select id="lv" aria-label="程度"></select></div>
 <div id="n" role="status">清單載入中</div>
 <div id="out"></div>
-<div class="more"><button id="prev">上一頁</button><button id="next">下一頁</button><span id="pg"></span></div>
+<div class="more"><button id="prev" disabled>上一頁</button><button id="next" disabled>下一頁</button><span id="pg"></span></div>
 </div>
 <footer>
 <h2>哪些沒有讀到</h2>
@@ -88,12 +89,12 @@ const CAT={tutorials:'教學','knowledge-base':'知識文章','talks-and-demos':
 let s={e:'godot',k:'text',p:0};
 const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.append(...c);return n};
 const link=(t,u)=>{const a=el('a',t);if(/^https?:/.test(u))a.href=u;return a};
-async function get(f){
-  if(cache[f])return cache[f];
+async function get(f,me){
   const r=await fetch(f);if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),b=[];let n=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;$('n').textContent='載入中，已收到 '+(n/1048576).toFixed(1)+' MB'}
-  return cache[f]=JSON.parse(await new Blob(b).text());
+  for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;
+    if(me==turn)$('n').textContent='載入中，已收到 '+(n/1048576).toFixed(1)+' MB'}
+  return JSON.parse(await new Blob(b).text());
 }
 function item(r){
   const a=el('article');
@@ -105,12 +106,18 @@ function item(r){
 function pts(a,t){if(t)a.append(el('ul',null,t.split('；').map(x=>el('li',x))))}
 let turn=0;
 async function draw(){
-  const me=++turn;$('out').replaceChildren();
-  let d;try{d=await get(s.e+'-'+s.k+'.json')}catch(x){if(me==turn)$('n').textContent='清單讀不到，請重新整理頁面。';return}
-  if(me!=turn)return;
+  const me=++turn,f=s.e+'-'+s.k+'.json';
+  let d=cache[f];
+  if(!d){
+    $('prev').disabled=$('next').disabled=true;
+    $('pg').textContent='';$('out').replaceChildren();$('n').textContent='清單載入中';
+    try{d=await get(f,me)}catch(x){if(me==turn)$('n').textContent='清單讀不到，請重新整理頁面。';return}
+    if(me!=turn)return;
+    cache[f]=d;
+  }
   const w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),lv=$('lv').value;
   const h=d.filter(r=>(s.k!='text'||!lv||r[2]==lv)&&w.every(x=>(typeof r=='string'?[r.replaceAll('-',' ')]:r).some(c=>typeof c=='string'&&c.toLowerCase().includes(x))));
-  const last=Math.max(0,Math.ceil(h.length/PER)-1);s.p=Math.min(s.p,last);
+  const last=Math.max(0,Math.ceil(h.length/PER)-1);s.p=Math.max(0,Math.min(s.p,last));
   $('n').textContent=h.length?`${E[s.e]}　${K[s.k]}　找到 ${h.length.toLocaleString()} 筆`:'沒有找到，換一個字試試看。';
   $('out').replaceChildren(...h.slice(s.p*PER,s.p*PER+PER).map(item));
   $('pg').textContent=`第 ${s.p+1} 頁，共 ${last+1} 頁`;$('prev').disabled=!s.p;$('next').disabled=s.p>=last}
@@ -121,7 +128,10 @@ function setup(){
 $('lv').append(...['','基礎','入門','進階','參考'].map(x=>{const o=el('option',x||'全部程度');o.value=x;return o}));
 $('kind').onchange=e=>{s.k=e.target.value;s.p=0;$('lv').hidden=s.k!='text';draw()};$('lv').onchange=()=>{s.p=0;draw()};
 let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>{s.p=0;draw()},200)};
-$('prev').onclick=()=>{s.p--;draw();$('n').scrollIntoView()};$('next').onclick=()=>{s.p++;draw();$('n').scrollIntoView()};
+for(const [id,step] of [['prev',-1],['next',1]]){
+  const button=$(id);
+  button.onclick=()=>{if(button.disabled)return;s.p+=step;draw();$('n').scrollIntoView()};
+}
 setup();draw();
 }
 </script>
